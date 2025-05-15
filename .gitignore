@@ -1,11 +1,12 @@
 # Ignore all files in the assets directory
-/assets/*
+/assets/
 # But not the index.js file
-assets/backup/*
+/assets/backup/*
+/assets/documents/*
+/assets/notes/*
+/assets/notes/README.md
+/assets/notes/README.txt
+/assets/notes/README.md
+/assets/model/*
 
-# Ignore all files in the assets directory
-/assets/*
-# But not the index.js file
-!/assets/backup/index.js
-# Ignore all files in the assets directory
 
