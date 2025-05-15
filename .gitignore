@@ -1,0 +1,11 @@
+# Ignore all files in the assets directory
+/assets/*
+# But not the index.js file
+assets/backup/*
+
+# Ignore all files in the assets directory
+/assets/*
+# But not the index.js file
+!/assets/backup/index.js
+# Ignore all files in the assets directory
+
