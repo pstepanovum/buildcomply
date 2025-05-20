@@ -1,5 +1,6 @@
 {
   "singleQuote": true,
+  "tailwindConfig": "./tailwind.config.ts",
   "wordWrap": true,
   "trailingComma": "all",
   "plugins": ["prettier-plugin-css-order", "prettier-plugin-tailwindcss"],
@@ -13,6 +14,6 @@
   "quoteProps": "as-needed",
   "arrowParens": "always",
   "printWidth": 120,
-  "htmlWhitespaceSensitivity": "ignore",
+  "htmlWhitespaceSensitivity": "strict",
   "singleAttributePerLine": false
 }

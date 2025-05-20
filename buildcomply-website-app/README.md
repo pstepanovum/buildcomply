@@ -1,46 +1,32 @@
-# BuildComply
+# Mainline NextJS Template
 
-BuildComply Next.js Development Structure.
+Mainline NextJS Template is a premium template built by https://www.swendl.com
+
+- [Demo](https://mainline-nextjs-template.vercel.app/)
+- [Documentation](https://docs.shadcnblocks.com/templates/getting-started)
+
+## Screenshot
+
+![Mainline NextJS Template screenshot](./public/og-image.jpg)
 
 ## Getting Started
 
-**Follow these steps to run the project locally as a beginner:**
+```bash
+npm install
+```
 
-1. **Install Node.js**  
-   If you don't have Node.js installed, download and install it from the [official Node.js website](https://nodejs.org/en/). This will also install npm (Node Package Manager).
+```bash
+npm run dev
+```
 
-2. **Download the Project**
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-   - If you have Git installed, open your terminal and run:
-     ```bash
-     git clone <repository-url>
-     ```
-   - Or, download the ZIP file from your repository hosting service and extract it.
+## Tech Stack
 
-3. **Navigate to the Project Directory**  
-   Open your terminal and change to the project folder:
+- Nextjs 15 / App Router
+- Tailwind 4
+- shadcn/ui
 
-   ```bash
-   cd /path/to/your/BuildComply
-   ```
+## Deploy on Vercel
 
-4. **Install Dependencies**  
-   Run the following command to install all required Node modules:
-
-   ```bash
-   npm install
-   ```
-
-5. **Start the Development Server**  
-   Start the project locally with:
-
-   ```bash
-   npm run dev
-   ```
-
-   This will start the development server and compile the project.
-
-6. **View the Application**  
-   Open your browser and go to [http://localhost:3000](http://localhost:3000) to see the application running.
-
-> **Note:** For more details, read the full documentation [here](https://swendl.com/).
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com)
