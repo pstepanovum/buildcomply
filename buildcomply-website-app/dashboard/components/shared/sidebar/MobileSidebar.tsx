@@ -64,7 +64,7 @@ const MobileSidebar = () => {
               />
               <p className="text-body-3 font-medium text-black-900 dark:text-white">TaskIn</p>
             </Link>
-            <button onClick={() => setOpen(false)} className="rounded-full bg-black-50 p-2 dark:bg-black-800">
+            <button onClick={() => setOpen(false)} className="rounded-md bg-black-50 p-2 dark:bg-black-800">
               <IconX className="size-4 text-black-600 dark:text-black-300" />
             </button>
           </div>

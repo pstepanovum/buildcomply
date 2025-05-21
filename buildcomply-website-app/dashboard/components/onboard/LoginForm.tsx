@@ -11,24 +11,23 @@ import { FcGoogle } from 'react-icons/fc';
 
 const LoginForm = () => {
   return (
-    <Card className="mx-auto w-full max-w-md">
-      <CardHeader className="flex flex-col items-center space-y-0">
-        <p className="mb-2 text-2xl font-bold">Welcome back</p>
-        <p className="text-muted-foreground">
-          Please enter your details.
+    <Card className="w-full">
+      <CardHeader className="flex flex-col items-center space-y-0 pb-4">
+        <p className="mb-1 text-xl font-bold">Sign in to your account</p>
+        <p className="text-muted-foreground text-sm">
+          Welcome back! Please sign in to continue.
         </p>
       </CardHeader>
-      <CardContent>
-        <div className="grid gap-4">
-          <Input type="email" placeholder="Enter your email" required />
-          <div>
-            <Input
-              type="password"
-              placeholder="Enter your password"
-              required
-            />
-          </div>
-          <div className="flex justify-between">
+      <CardContent className="pt-0">
+        <div className="grid gap-3">
+          <Input type="email" placeholder="Enter your email" required className="h-10" />
+          <Input
+            type="password"
+            placeholder="Enter your password"
+            required
+            className="h-10"
+          />
+          <div className="flex justify-between items-center">
             <div className="flex items-center space-x-2">
               <Checkbox
                 id="remember"
@@ -36,24 +35,24 @@ const LoginForm = () => {
               />
               <label
                 htmlFor="remember"
-                className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                className="text-xs leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
               >
                 Remember me
               </label>
             </div>
-            <a href="#" className="text-primary text-sm font-medium">
-              Forgot password
+            <a href="/forgot" className="text-primary text-xs font-medium">
+              Forgot password?
             </a>
           </div>
-          <Button type="submit" className="mt-2 w-full">
-            Create an account
+          <Button type="submit" className="w-full h-10">
+            Sign in
           </Button>
-          <Button variant="outline" className="w-full">
-            <FcGoogle className="mr-2 size-5" />
-            Sign up with Google
+          <Button variant="outline" className="w-full h-10">
+            <FcGoogle className="mr-2 size-4" />
+            Sign in with Google
           </Button>
         </div>
-        <div className="text-muted-foreground mx-auto mt-8 flex justify-center gap-1 text-sm">
+        <div className="text-muted-foreground mx-auto mt-4 flex justify-center gap-1 text-xs">
           <p>Don&apos;t have an account?</p>
           <Link href="/signup" className="text-primary font-medium">
             Sign up
