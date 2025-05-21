@@ -1,13 +1,12 @@
-# Mainline NextJS Template
+# Swendl NextJS Template
 
-Mainline NextJS Template is a premium template built by https://www.swendl.com
+Swendl NextJS Template is a premium template built by https://www.swendl.com
 
-- [Demo](https://mainline-nextjs-template.vercel.app/)
 - [Documentation](https://docs.shadcnblocks.com/templates/getting-started)
 
 ## Screenshot
 
-![Mainline NextJS Template screenshot](./public/og-image.jpg)
+![Swendl NextJS Template screenshot](./public/og-image.jpg)
 
 ## Getting Started
 
