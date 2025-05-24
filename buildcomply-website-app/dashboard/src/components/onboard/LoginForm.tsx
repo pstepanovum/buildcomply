@@ -1,6 +1,4 @@
-import { buttonVariants, Checkbox, Label } from 'keep-react'
-import { cn } from 'keep-react/utils'
-import Image from 'next/image';
+
 import Link from 'next/link';
 import { IEnvelope, ILock } from '../Icons/Icons'
 
@@ -8,6 +6,7 @@ import { Input } from '@/src/components/ui/input';
 import { Card, CardContent, CardHeader } from '../ui/card';
 import { Button } from '../ui/button';
 import { FcGoogle } from 'react-icons/fc';
+import { Checkbox } from '../ui/checkbox';
 
 const LoginForm = () => {
   return (

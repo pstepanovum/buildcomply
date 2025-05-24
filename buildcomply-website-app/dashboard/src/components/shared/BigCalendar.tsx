@@ -270,7 +270,7 @@ const BigCalendar = () => {
     formState: { errors },
   } = useForm<Inputs>()
 
-  const onSubmit: SubmitHandler<Inputs> = async (data) => {
+  const onSubmit: SubmitHandler<Inputs> = async (data: { title: any; projectName: any }) => {
     if (newEvent?.start && newEvent?.end) {
       const event: IEvent = {
         id: calendarEvents.length + 1,

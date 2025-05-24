@@ -188,3 +188,18 @@ html {
 .rbc-event:nth-child(8) {
   @apply !border-l-error-200 bg-error-50 !text-error-500 dark:!border-l-error-600 dark:bg-error-800/30;
 }
+
+/*------------
+  Custom CSS
+------------*/
+
+/* Add this to your existing CSS file */
+.checkbox-custom [data-state="checked"] {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+}
+
+.dark .checkbox-custom [data-state="checked"] {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+}

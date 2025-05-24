@@ -1,6 +1,7 @@
 import { TabActiveProps } from '@/src/interfaces'
-import { Checkbox, Label, Select, SelectAction, SelectContent, SelectGroup, SelectItem, SelectValue } from 'keep-react'
+import { Label, Select, SelectAction, SelectContent, SelectGroup, SelectItem, SelectValue } from 'keep-react'
 import { FC } from 'react'
+import { Checkbox } from '../ui/checkbox'
 
 const Display: FC<TabActiveProps> = ({ activeTab }) => {
   return (

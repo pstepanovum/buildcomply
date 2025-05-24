@@ -1,7 +1,8 @@
 import { IBellSlash, ICaretDown, IDesktop, IEnvelope, IFolder } from '@/src/components/Icons/Icons'
 import { TabActiveProps } from '@/src/interfaces'
-import { Accordion, AccordionAction, AccordionContent, AccordionIcon, AccordionItem, Checkbox, Label } from 'keep-react'
+import { Accordion, AccordionAction, AccordionContent, AccordionIcon, AccordionItem, Label } from 'keep-react'
 import { FC } from 'react'
+import { Checkbox } from '../ui/checkbox'
 
 const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
   return (
@@ -30,7 +31,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={true}
                     id="c1"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -49,7 +49,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="c2"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -67,7 +66,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="c3"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-0.5 space-y-1.5">
@@ -97,7 +95,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={true}
                     id="c4"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -116,7 +113,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="c5"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -134,7 +130,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="c6"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-0.5 space-y-1.5">
@@ -164,7 +159,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={true}
                     id="c8"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -183,7 +177,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="c7"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -201,7 +194,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="c9"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-0.5 space-y-1.5">
@@ -231,7 +223,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={true}
                     id="c10"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -250,7 +241,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="C11"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-1 space-y-1.5">
@@ -268,7 +258,6 @@ const Notifications: FC<TabActiveProps> = ({ activeTab }) => {
                     className="border-metal-200 dark:border-metal-500"
                     defaultChecked={false}
                     id="12"
-                    variant="circle"
                   />
                 </div>
                 <div className="-mt-0.5 space-y-1.5">

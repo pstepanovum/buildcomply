@@ -1,8 +1,4 @@
-import { buttonVariants, Checkbox, Label } from 'keep-react'
-import { cn } from 'keep-react/utils'
-import Image from 'next/image';
 import Link from 'next/link';
-import { IEnvelope, ILock } from '../Icons/Icons'
 
 import { Input } from '@/src/components/ui/input';
 import { Card, CardContent, CardHeader } from '../ui/card';
