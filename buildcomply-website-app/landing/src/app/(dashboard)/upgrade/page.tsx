@@ -4,8 +4,8 @@
 
 import React from 'react'
 
-import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 import { Pricing } from '@/app/(dashboard)/componenets/sections/pricing'
+import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 const Page = () => {
   return (
     <CreamContainer>

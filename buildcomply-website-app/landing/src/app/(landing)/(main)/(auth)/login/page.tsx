@@ -5,9 +5,11 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+
 import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
 import { FcGoogle } from 'react-icons/fc'

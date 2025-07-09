@@ -113,7 +113,10 @@ export default function Contact() {
         message: '',
       })
     } catch (error) {
-      console.error('Error submitting contact form:', error)
+      // Handle error appropriately for production
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error submitting contact form:', error)
+      }
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)

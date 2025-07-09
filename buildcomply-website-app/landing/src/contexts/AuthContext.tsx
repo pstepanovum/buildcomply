@@ -5,8 +5,10 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from 'react'
+
 import { User, onAuthStateChanged, signOut } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
+
 import { auth, db } from '@/lib/firebase'
 
 export type SubscriptionTier = 'free' | 'starter' | 'professional' | 'enterprise'

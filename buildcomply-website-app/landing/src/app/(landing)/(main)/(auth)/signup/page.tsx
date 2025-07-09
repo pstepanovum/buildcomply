@@ -5,9 +5,11 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+
 import { createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
 import { doc, setDoc, getDoc } from 'firebase/firestore'
 import { FcGoogle } from 'react-icons/fc'
@@ -16,8 +18,8 @@ import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 import { Button } from '@/app/(landing)/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/app/(landing)/components/ui/card'
 import { Input } from '@/app/(landing)/components/ui/input'
-import { auth, db, googleProvider } from '@/lib/firebase'
 import { SubscriptionTier } from '@/contexts/AuthContext'
+import { auth, db, googleProvider } from '@/lib/firebase'
 
 const Signup = () => {
   const [formData, setFormData] = useState({

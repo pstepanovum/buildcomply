@@ -5,18 +5,19 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 
 import { User, LogOut, FileSearch, Settings, ChevronDown, CreditCard, Clock, Building2 } from 'lucide-react'
 
+import ProfileModal from '@/app/(dashboard)/componenets/sections/profile'
+import SettingsModal from '@/app/(dashboard)/componenets/sections/settings'
 import { ThemeToggle } from '@/app/(landing)/components/theme-toggle'
 import { Button } from '@/app/(landing)/components/ui/button'
 import { useAuth } from '@/contexts/AuthContext'
 import { cn } from '@/lib/utils'
-import ProfileModal from '@/app/(dashboard)/componenets/sections/profile'
-import SettingsModal from '@/app/(dashboard)/componenets/sections/settings'
 
 const NAVIGATION_ITEMS = [
   { label: 'Analyze', href: '/dashboard/analyze', icon: FileSearch },

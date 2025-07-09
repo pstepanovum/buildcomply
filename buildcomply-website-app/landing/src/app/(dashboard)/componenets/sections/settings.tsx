@@ -5,15 +5,16 @@
 'use client'
 
 import { useState } from 'react'
+
 import { Settings, Bell, Mail, Shield, Trash2, AlertTriangle, FileText, Building, MapPin, Download } from 'lucide-react'
 
 import { Button } from '@/app/(landing)/components/ui/button'
 import { Input } from '@/app/(landing)/components/ui/input'
-import { Switch } from '@/app/(landing)/components/ui/switch'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/app/(landing)/components/ui/select'
 import { Modal, ModalHeader, ModalTitle } from '@/app/(landing)/components/ui/modal'
-import { cn } from '@/lib/utils'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/app/(landing)/components/ui/select'
+import { Switch } from '@/app/(landing)/components/ui/switch'
 import { useAuth } from '@/contexts/AuthContext'
+import { cn } from '@/lib/utils'
 
 interface SettingsModalProps {
   isOpen: boolean

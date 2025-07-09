@@ -5,9 +5,10 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+
 import { Inter } from 'next/font/google'
 import localFont from 'next/font/local'
+import { useRouter } from 'next/navigation'
 
 import type { Metadata } from 'next'
 

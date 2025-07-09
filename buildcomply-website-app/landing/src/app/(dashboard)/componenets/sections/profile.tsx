@@ -5,15 +5,17 @@
 'use client'
 
 import { useState } from 'react'
+
 import { useRouter } from 'next/navigation'
+
 import { User, Lock, CreditCard } from 'lucide-react'
 
+import { Badge } from '@/app/(landing)/components/ui/badge'
 import { Button } from '@/app/(landing)/components/ui/button'
 import { Input } from '@/app/(landing)/components/ui/input'
-import { Badge } from '@/app/(landing)/components/ui/badge'
 import { Modal, ModalHeader, ModalTitle } from '@/app/(landing)/components/ui/modal' // Your custom modal
-import { cn } from '@/lib/utils'
 import { useAuth } from '@/contexts/AuthContext'
+import { cn } from '@/lib/utils'
 
 interface ProfileModalProps {
   isOpen: boolean

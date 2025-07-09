@@ -5,17 +5,17 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { Upload, FileText, CheckCircle2, AlertCircle, Clock, Download, Eye, MapPin, ChevronDown } from 'lucide-react'
 
-import { Button } from '@/app/(landing)/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/app/(landing)/components/ui/card'
-import { Progress } from '@/app/(landing)/components/ui/progress'
-import { Badge } from '@/app/(landing)/components/ui/badge'
-import { cn } from '@/lib/utils'
-import { useAuth } from '@/contexts/AuthContext'
+import { Upload, FileText, CheckCircle2, AlertCircle, Clock, Download, Eye, MapPin, ChevronDown } from 'lucide-react'
 
 import CreamContainer from '@/app/(dashboard)/componenets/layout/cream-container'
 import { DashboardFAQ } from '@/app/(dashboard)/componenets/sections/faq'
+import { Badge } from '@/app/(landing)/components/ui/badge'
+import { Button } from '@/app/(landing)/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/app/(landing)/components/ui/card'
+import { Progress } from '@/app/(landing)/components/ui/progress'
+import { useAuth } from '@/contexts/AuthContext'
+import { cn } from '@/lib/utils'
 
 type AnalysisResult = {
   fileName: string
