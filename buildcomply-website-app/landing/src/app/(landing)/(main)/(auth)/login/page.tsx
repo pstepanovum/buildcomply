@@ -2,118 +2,114 @@
 // FILE: (landing)/(main)/(auth)/login/page.tsx
 //===========================================================
 
-'use client';
+'use client'
 
-import { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
-import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
-import { FcGoogle } from 'react-icons/fc';
+import { useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import Image from 'next/image'
+import Link from 'next/link'
+import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
+import { doc, getDoc } from 'firebase/firestore'
+import { FcGoogle } from 'react-icons/fc'
 
-import CreamContainer from '@/app/(landing)/components/layout/cream-container';
-import { Button } from '@/app/(landing)/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/app/(landing)/components/ui/card';
-import { Checkbox } from '@/app/(landing)/components/ui/checkbox';
-import { Input } from '@/app/(landing)/components/ui/input';
-import { auth, db, googleProvider } from '@/lib/firebase';
+import CreamContainer from '@/app/(landing)/components/layout/cream-container'
+import { Button } from '@/app/(landing)/components/ui/button'
+import { Card, CardContent, CardHeader } from '@/app/(landing)/components/ui/card'
+import { Checkbox } from '@/app/(landing)/components/ui/checkbox'
+import { Input } from '@/app/(landing)/components/ui/input'
+import { auth, db, googleProvider } from '@/lib/firebase'
 
 const Login = () => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
-    rememberMe: false
-  });
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const redirectTo = searchParams.get('redirect') || '/dashboard';
+    rememberMe: false,
+  })
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const redirectTo = searchParams.get('redirect') || '/dashboard'
 
   const handleEmailLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
+    e.preventDefault()
+    setLoading(true)
+    setError('')
 
     try {
-      const userCredential = await signInWithEmailAndPassword(
-        auth,
-        formData.email,
-        formData.password
-      );
-      
+      const userCredential = await signInWithEmailAndPassword(auth, formData.email, formData.password)
+
       // Check if user profile exists in Firestore
-      const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
+      const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid))
       if (!userDoc.exists()) {
         // User authenticated but no profile exists - sign them out
-        await auth.signOut();
-        setError('Account not found. Please sign up first.');
-        return;
+        await auth.signOut()
+        setError('Account not found. Please sign up first.')
+        return
       }
-      
+
       // Set auth cookie for middleware
-      const maxAge = formData.rememberMe ? 86400 * 30 : 86400; // 30 days or 1 day
-      document.cookie = `auth-token=${userCredential.user.uid}; path=/; max-age=${maxAge}`;
-      
-      router.push(redirectTo);
+      const maxAge = formData.rememberMe ? 86400 * 30 : 86400 // 30 days or 1 day
+      document.cookie = `auth-token=${userCredential.user.uid}; path=/; max-age=${maxAge}`
+
+      router.push(redirectTo)
     } catch (error: any) {
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
-        setError('Invalid email or password');
+        setError('Invalid email or password')
       } else {
-        setError('An error occurred. Please try again.');
+        setError('An error occurred. Please try again.')
       }
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   const handleGoogleLogin = async () => {
-    setLoading(true);
-    setError('');
+    setLoading(true)
+    setError('')
 
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      
+      const result = await signInWithPopup(auth, googleProvider)
+
       // Check if user profile exists in Firestore
-      const userDoc = await getDoc(doc(db, 'users', result.user.uid));
+      const userDoc = await getDoc(doc(db, 'users', result.user.uid))
       if (!userDoc.exists()) {
         // User authenticated with Google but no profile exists - DELETE the user and sign out
-        await result.user.delete();
-        setError('No account found with this Google account. Please sign up first.');
-        return;
+        await result.user.delete()
+        setError('No account found with this Google account. Please sign up first.')
+        return
       }
-      
+
       // Set auth cookie for middleware
-      document.cookie = `auth-token=${result.user.uid}; path=/; max-age=86400`;
-      
-      router.push(redirectTo);
+      document.cookie = `auth-token=${result.user.uid}; path=/; max-age=86400`
+
+      router.push(redirectTo)
     } catch (error: any) {
       if (error.code === 'auth/popup-closed-by-user') {
-        setError('Sign-in was cancelled');
+        setError('Sign-in was cancelled')
       } else if (error.code === 'auth/popup-blocked') {
-        setError('Pop-up was blocked. Please enable pop-ups and try again.');
+        setError('Pop-up was blocked. Please enable pop-ups and try again.')
       } else {
-        setError('Google sign-in failed. Please try again.');
+        setError('Google sign-in failed. Please try again.')
       }
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
-    }));
-  };
+      [e.target.name]: e.target.value,
+    }))
+  }
 
   const handleCheckboxChange = (checked: boolean) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      rememberMe: checked
-    }));
-  };
+      rememberMe: checked,
+    }))
+  }
 
   return (
     <CreamContainer>
@@ -123,18 +119,10 @@ const Login = () => {
             <Card className="mx-auto w-full max-w-sm">
               <CardHeader className="flex flex-col items-center space-y-0">
                 <div className="mb-7 flex items-center justify-center">
-                  <Image
-                    src="/icon.svg"
-                    alt="BuildComply icon"
-                    width={48}
-                    height={48}
-                    className="dark:invert"
-                  />
+                  <Image src="/icon.svg" alt="BuildComply icon" width={48} height={48} className="dark:invert" />
                 </div>
                 <p className="mb-2 text-2xl font-bold">Welcome back</p>
-                <p className="text-muted-foreground">
-                  Please enter your details.
-                </p>
+                <p className="text-muted-foreground">Please enter your details.</p>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleEmailLogin} className="grid gap-4">
@@ -169,8 +157,7 @@ const Login = () => {
                       />
                       <label
                         htmlFor="remember"
-                        className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                      >
+                        className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                         Remember me
                       </label>
                     </div>
@@ -178,30 +165,19 @@ const Login = () => {
                       Forgot password
                     </a>
                   </div>
-                  
-                  {error && (
-                    <p className="text-red-500 text-sm">{error}</p>
-                  )}
-                  
-                  <Button 
-                    type="submit" 
-                    className="mt-2 w-full" 
-                    disabled={loading}
-                  >
+
+                  {error && <p className="text-sm text-red-500">{error}</p>}
+
+                  <Button type="submit" className="mt-2 w-full" disabled={loading}>
                     {loading ? 'Signing in...' : 'Sign in'}
                   </Button>
                 </form>
-                
-                <Button 
-                  variant="outline" 
-                  className="w-full mt-4"
-                  onClick={handleGoogleLogin}
-                  disabled={loading}
-                >
+
+                <Button variant="outline" className="mt-4 w-full" onClick={handleGoogleLogin} disabled={loading}>
                   <FcGoogle className="mr-2 size-5" />
                   Sign in with Google
                 </Button>
-                
+
                 <div className="text-muted-foreground mx-auto mt-8 flex justify-center gap-1 text-sm">
                   <p>Don&apos;t have an account?</p>
                   <Link href="/signup" className="text-primary font-medium">
@@ -214,7 +190,7 @@ const Login = () => {
         </div>
       </section>
     </CreamContainer>
-  );
-};
+  )
+}
 
-export default Login;
+export default Login

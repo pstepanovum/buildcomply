@@ -2,18 +2,18 @@
 // FILE: (landing)/components/sections/contact.tsx
 //=======================================================
 
-'use client';
+'use client'
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { Facebook, Linkedin, Twitter } from 'lucide-react';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import { DashedLine } from '../dashed-line';
-import { Button } from '@/app/(landing)/components/ui/button';
-import { Input } from '@/app/(landing)/components/ui/input';
-import { Label } from '@/app/(landing)/components/ui/label';
-import { Textarea } from '@/app/(landing)/components/ui/textarea';
+import React, { useState } from 'react'
+import Link from 'next/link'
+import { Facebook, Linkedin, Twitter } from 'lucide-react'
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { db } from '@/lib/firebase'
+import { DashedLine } from '../dashed-line'
+import { Button } from '@/app/(landing)/components/ui/button'
+import { Input } from '@/app/(landing)/components/ui/input'
+import { Label } from '@/app/(landing)/components/ui/label'
+import { Textarea } from '@/app/(landing)/components/ui/textarea'
 
 const contactInfo = [
   {
@@ -32,19 +32,13 @@ const contactInfo = [
       <div className="mt-3">
         <div>
           <p className="">Careers</p>
-          <Link
-            href="mailto:careers@buildcomply.com"
-            className="text-muted-foreground hover:text-foreground"
-          >
+          <Link href="mailto:careers@buildcomply.com" className="text-muted-foreground hover:text-foreground">
             careers@buildcomply.com
           </Link>
         </div>
         <div className="mt-1">
           <p className="">Support</p>
-          <Link
-            href="mailto:support@buildcomply.com"
-            className="text-muted-foreground hover:text-foreground"
-          >
+          <Link href="mailto:support@buildcomply.com" className="text-muted-foreground hover:text-foreground">
             support@buildcomply.com
           </Link>
         </div>
@@ -67,14 +61,14 @@ const contactInfo = [
       </div>
     ),
   },
-];
+]
 
 interface ContactFormData {
-  fullName: string;
-  workEmail: string;
-  companyName: string;
-  description: string;
-  message: string;
+  fullName: string
+  workEmail: string
+  companyName: string
+  description: string
+  message: string
 }
 
 export default function Contact() {
@@ -83,48 +77,48 @@ export default function Contact() {
     workEmail: '',
     companyName: '',
     description: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+    message: '',
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
+    const { name, value } = e.target
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
-    }));
-  };
+      [name]: value,
+    }))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus('idle');
+    e.preventDefault()
+    setIsSubmitting(true)
+    setSubmitStatus('idle')
 
     try {
       // Add document to Firestore
       await addDoc(collection(db, 'contacts'), {
         ...formData,
         createdAt: serverTimestamp(),
-        status: 'unread'
-      });
+        status: 'unread',
+      })
 
-      setSubmitStatus('success');
+      setSubmitStatus('success')
       // Reset form
       setFormData({
         fullName: '',
         workEmail: '',
         companyName: '',
         description: '',
-        message: ''
-      });
+        message: '',
+      })
     } catch (error) {
-      console.error('Error submitting contact form:', error);
-      setSubmitStatus('error');
+      console.error('Error submitting contact form:', error)
+      setSubmitStatus('error')
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <section className="py-28 lg:py-32 lg:pt-44">
@@ -150,28 +144,24 @@ export default function Contact() {
         {/* Inquiry Form */}
         <div className="mx-auto">
           <h2 className="text-lg font-semibold">Inquiries</h2>
-          
+
           {/* Status Messages */}
           {submitStatus === 'success' && (
             <div className="mt-4">
-              <p className="text-green-600">
-                Thank you for your message! We'll get back to you soon.
-              </p>
+              <p className="text-green-600">Thank you for your message! We'll get back to you soon.</p>
             </div>
           )}
 
           {submitStatus === 'error' && (
             <div className="mt-4">
-              <p className="text-red-600">
-                Something went wrong. Please try again later.
-              </p>
+              <p className="text-red-600">Something went wrong. Please try again later.</p>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div className="space-y-2">
               <Label>Full name</Label>
-              <Input 
+              <Input
                 name="fullName"
                 value={formData.fullName}
                 onChange={handleInputChange}
@@ -181,21 +171,20 @@ export default function Contact() {
             </div>
             <div className="space-y-2">
               <Label>Work email address</Label>
-              <Input 
+              <Input
                 name="workEmail"
                 value={formData.workEmail}
                 onChange={handleInputChange}
-                placeholder="me@company.com" 
+                placeholder="me@company.com"
                 type="email"
                 required
               />
             </div>
             <div className="space-y-2">
               <Label>
-                Company name{' '}
-                <span className="text-muted-foreground">(optional)</span>
+                Company name <span className="text-muted-foreground">(optional)</span>
               </Label>
-              <Input 
+              <Input
                 name="companyName"
                 value={formData.companyName}
                 onChange={handleInputChange}
@@ -204,10 +193,9 @@ export default function Contact() {
             </div>
             <div className="space-y-2">
               <Label>
-                What best describes you?{' '}
-                <span className="text-muted-foreground">(optional)</span>
+                What best describes you? <span className="text-muted-foreground">(optional)</span>
               </Label>
-              <Input 
+              <Input
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
@@ -227,12 +215,7 @@ export default function Contact() {
             </div>
 
             <div className="flex justify-end">
-              <Button 
-                size="lg" 
-                type="submit" 
-                disabled={isSubmitting}
-                className=""
-              >
+              <Button size="lg" type="submit" disabled={isSubmitting} className="">
                 {isSubmitting ? 'Submitting...' : 'Submit'}
               </Button>
             </div>
@@ -240,5 +223,5 @@ export default function Contact() {
         </div>
       </div>
     </section>
-  );
+  )
 }

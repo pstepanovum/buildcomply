@@ -2,11 +2,11 @@
 // FILE: (landing)/(main)/about/page.tsx
 //=======================================================
 
-import { DashedLine } from '@/app/(landing)/components/dashed-line';
-import CreamContainer from '@/app/(landing)/components/layout/cream-container';
-import About from '@/app/(landing)/components/sections/about';
-import { AboutHero } from '@/app/(landing)/components/sections/about-hero';
-import { Team } from '@/app/(landing)/components/sections/team';
+import { DashedLine } from '@/app/(landing)/components/dashed-line'
+import CreamContainer from '@/app/(landing)/components/layout/cream-container'
+import About from '@/app/(landing)/components/sections/about'
+import { AboutHero } from '@/app/(landing)/components/sections/about-hero'
+import { Team } from '@/app/(landing)/components/sections/team'
 
 export default function AboutPage() {
   return (
@@ -21,5 +21,5 @@ export default function AboutPage() {
         </div>
       </div>
     </CreamContainer>
-  );
+  )
 }

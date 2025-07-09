@@ -2,12 +2,12 @@
 // FILE: (landing)/(main)/not-found.tsx
 //===================================================================
 
-import Link from 'next/link';
+import Link from 'next/link'
 
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react'
 
-import CreamContainer from '@/app/(landing)/components/layout/cream-container';
-import { Button } from '@/app/(landing)/components/ui/button';
+import CreamContainer from '@/app/(landing)/components/layout/cream-container'
+import { Button } from '@/app/(landing)/components/ui/button'
 
 export default function NotFound() {
   return (
@@ -19,8 +19,8 @@ export default function NotFound() {
           </h1>
 
           <p className="text-muted-foreground mb-10 text-xl">
-            Sorry, we couldn't find the page you're looking for. The page might
-            have been removed or the URL might be incorrect.
+            Sorry, we couldn't find the page you're looking for. The page might have been removed or the URL might be
+            incorrect.
           </p>
 
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
@@ -30,17 +30,12 @@ export default function NotFound() {
                 Back to Home
               </Link>
             </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="min-w-[200px]"
-            >
+            <Button asChild variant="outline" size="lg" className="min-w-[200px]">
               <Link href="/contact">Contact Support</Link>
             </Button>
           </div>
         </div>
       </div>
     </CreamContainer>
-  );
+  )
 }

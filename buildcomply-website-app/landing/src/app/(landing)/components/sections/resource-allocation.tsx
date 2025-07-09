@@ -1,14 +1,13 @@
-import Image from 'next/image';
+import Image from 'next/image'
 
-import { DashedLine } from '../dashed-line';
+import { DashedLine } from '../dashed-line'
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils'
 
 const topItems = [
   {
     title: 'Smart permit templates.',
-    description:
-      'Pre-configured validation rules for POC, electrical, and custom permit types.',
+    description: 'Pre-configured validation rules for POC, electrical, and custom permit types.',
     images: [
       {
         src: '/resource-allocation/templates.webp',
@@ -58,13 +57,12 @@ const topItems = [
       'flex-1 [&>.title-container]:mb-5 md:[&>.title-container]:mb-8 md:[&>.title-container]:translate-x-2 xl:[&>.title-container]:translate-x-4 [&>.title-container]:translate-x-0',
     fade: [],
   },
-];
+]
 
 const bottomItems = [
   {
     title: 'Rejection analytics.',
-    description:
-      'Learn from historical patterns to prevent common permit rejection issues.',
+    description: 'Learn from historical patterns to prevent common permit rejection issues.',
     images: [
       {
         src: '/resource-allocation/graveyard.webp',
@@ -79,8 +77,7 @@ const bottomItems = [
   },
   {
     title: 'Reviewer collaboration.',
-    description:
-      'Streamlined communication between applicants and permit reviewers.',
+    description: 'Streamlined communication between applicants and permit reviewers.',
     images: [
       {
         src: '/resource-allocation/discussions.webp',
@@ -95,8 +92,7 @@ const bottomItems = [
   },
   {
     title: 'Real-time validation.',
-    description:
-      'Instant feedback on plan compliance before submission to authorities.',
+    description: 'Instant feedback on plan compliance before submission to authorities.',
     images: [
       {
         src: '/resource-allocation/notifications.webp',
@@ -109,7 +105,7 @@ const bottomItems = [
       '[&>.title-container]:mb-5 md:[&>.title-container]:mb-8 xl:[&>.image-container]:translate-x-6 [&>.image-container]:translate-x-2',
     fade: ['bottom'],
   },
-];
+]
 
 export const ResourceAllocation = () => {
   return (
@@ -120,10 +116,7 @@ export const ResourceAllocation = () => {
         </h2>
 
         <div className="mt-8 md:mt-12 lg:mt-20">
-          <DashedLine
-            orientation="horizontal"
-            className="container scale-x-105"
-          />
+          <DashedLine orientation="horizontal" className="container scale-x-105" />
 
           {/* Top Features Grid - 2 items */}
           <div className="relative container flex max-md:flex-col">
@@ -131,53 +124,33 @@ export const ResourceAllocation = () => {
               <Item key={i} item={item} isLast={i === topItems.length - 1} />
             ))}
           </div>
-          <DashedLine
-            orientation="horizontal"
-            className="container max-w-7xl scale-x-110"
-          />
+          <DashedLine orientation="horizontal" className="container max-w-7xl scale-x-110" />
 
           {/* Bottom Features Grid - 3 items */}
           <div className="relative container grid max-w-7xl md:grid-cols-3">
             {bottomItems.map((item, i) => (
-              <Item
-                key={i}
-                item={item}
-                isLast={i === bottomItems.length - 1}
-                className="md:pb-0"
-              />
+              <Item key={i} item={item} isLast={i === bottomItems.length - 1} className="md:pb-0" />
             ))}
           </div>
         </div>
-        <DashedLine
-          orientation="horizontal"
-          className="container max-w-7xl scale-x-110"
-        />
+        <DashedLine orientation="horizontal" className="container max-w-7xl scale-x-110" />
       </div>
     </section>
-  );
-};
+  )
+}
 
 interface ItemProps {
-  item: (typeof topItems)[number] | (typeof bottomItems)[number];
-  isLast?: boolean;
-  className?: string;
+  item: (typeof topItems)[number] | (typeof bottomItems)[number]
+  isLast?: boolean
+  className?: string
 }
 
 const Item = ({ item, isLast, className }: ItemProps) => {
   return (
-    <div
-      className={cn(
-        'relative flex flex-col justify-between px-0 py-6 md:px-6 md:py-8',
-        className,
-        item.className,
-      )}
-    >
+    <div className={cn('relative flex flex-col justify-between px-0 py-6 md:px-6 md:py-8', className, item.className)}>
       <div className="title-container text-balance">
         <h3 className="inline font-semibold">{item.title} </h3>
-        <span className="text-muted-foreground font-medium">
-          {' '}
-          {item.description}
-        </span>
+        <span className="text-muted-foreground font-medium"> {item.description}</span>
       </div>
 
       {item.fade.includes('bottom') && (
@@ -191,8 +164,7 @@ const Item = ({ item, isLast, className }: ItemProps) => {
               {item.images.slice(0, 4).map((image, j) => (
                 <div
                   key={j}
-                  className="bg-background grid aspect-square size-16 place-items-center rounded-2xl p-2 lg:size-20"
-                >
+                  className="bg-background grid aspect-square size-16 place-items-center rounded-2xl p-2 lg:size-20">
                   <Image
                     src={image.src}
                     alt={image.alt}
@@ -209,8 +181,7 @@ const Item = ({ item, isLast, className }: ItemProps) => {
               {item.images.slice(4).map((image, j) => (
                 <div
                   key={j}
-                  className="bg-background grid aspect-square size-16 place-items-center rounded-2xl lg:size-20"
-                >
+                  className="bg-background grid aspect-square size-16 place-items-center rounded-2xl lg:size-20">
                   <Image
                     src={image.src}
                     alt={image.alt}
@@ -241,16 +212,10 @@ const Item = ({ item, isLast, className }: ItemProps) => {
 
       {!isLast && (
         <>
-          <DashedLine
-            orientation="vertical"
-            className="absolute top-0 right-0 max-md:hidden"
-          />
-          <DashedLine
-            orientation="horizontal"
-            className="absolute inset-x-0 bottom-0 md:hidden"
-          />
+          <DashedLine orientation="vertical" className="absolute top-0 right-0 max-md:hidden" />
+          <DashedLine orientation="horizontal" className="absolute inset-x-0 bottom-0 md:hidden" />
         </>
       )}
     </div>
-  );
-};
+  )
+}

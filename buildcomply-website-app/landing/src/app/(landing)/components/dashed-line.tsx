@@ -2,27 +2,18 @@
 // FILE: (landing)/components/dashed-line.tsx
 //===========================================================
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils'
 
 interface DashedLineProps {
-  orientation?: 'horizontal' | 'vertical';
-  className?: string;
+  orientation?: 'horizontal' | 'vertical'
+  className?: string
 }
 
-export const DashedLine = ({
-  orientation = 'horizontal',
-  className,
-}: DashedLineProps) => {
-  const isHorizontal = orientation === 'horizontal';
+export const DashedLine = ({ orientation = 'horizontal', className }: DashedLineProps) => {
+  const isHorizontal = orientation === 'horizontal'
 
   return (
-    <div
-      className={cn(
-        'text-muted-foreground relative',
-        isHorizontal ? 'h-px w-full' : 'h-full w-px',
-        className,
-      )}
-    >
+    <div className={cn('text-muted-foreground relative', isHorizontal ? 'h-px w-full' : 'h-full w-px', className)}>
       <div
         className={cn(
           isHorizontal
@@ -39,5 +30,5 @@ export const DashedLine = ({
         )}
       />
     </div>
-  );
-};
+  )
+}

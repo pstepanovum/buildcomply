@@ -2,16 +2,16 @@
 // FILE: (landing)/(main)/layout.tsx
 //===========================================================
 
-import { DM_Mono, Inter } from 'next/font/google';
-import localFont from 'next/font/local';
+import { DM_Mono, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 
-import type { Metadata } from 'next';
+import type { Metadata } from 'next'
 
-import { Footer } from '@/app/(landing)/components/layout/footer';
-import Navbar from '@/app/(landing)/components/layout/navbar';
-import { ThemeProvider } from '@/app/(landing)/components/theme-provider';
-import { AuthProvider } from '@/contexts/AuthContext';
-import './globals.css';
+import { Footer } from '@/app/(landing)/components/layout/footer'
+import Navbar from '@/app/(landing)/components/layout/navbar'
+import { ThemeProvider } from '@/app/(landing)/components/theme-provider'
+import { AuthProvider } from '@/contexts/AuthContext'
+import './globals.css'
 
 const dmSans = localFont({
   src: [
@@ -53,18 +53,18 @@ const dmSans = localFont({
   ],
   variable: '--font-dm-sans',
   display: 'swap',
-});
+})
 
 const dmMono = DM_Mono({
   weight: ['400', '500'],
   subsets: ['latin'],
   variable: '--font-dm-mono',
-});
+})
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
-});
+})
 
 export const metadata: Metadata = {
   title: {
@@ -125,27 +125,20 @@ export const metadata: Metadata = {
     images: ['/og-image.jpg'],
     creator: '@buildcomply',
   },
-};
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body
-        className={`min-h-screen ${dmSans.variable} ${dmMono.variable} ${inter.variable} antialiased`}
-      >
+      <body className={`min-h-screen ${dmSans.variable} ${dmMono.variable} ${inter.variable} antialiased`}>
         <AuthProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <div className="flex flex-col min-h-screen">
+          <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+            <div className="flex min-h-screen flex-col">
               <Navbar />
               <main className="flex-1">{children}</main>
               <Footer />
@@ -154,5 +147,5 @@ export default function RootLayout({
         </AuthProvider>
       </body>
     </html>
-  );
+  )
 }

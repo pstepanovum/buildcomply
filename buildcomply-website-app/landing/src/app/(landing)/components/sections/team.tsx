@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from 'next/image'
 
 const team = [
   {
@@ -31,14 +31,12 @@ const team = [
     role: 'Business Technology',
     image: '/team/sam-mitchel.webp',
   },
-];
+]
 
 export function Team() {
   return (
     <section className="container max-w-5xl py-12">
-      <h2 className="text-primary text-4xl font-medium tracking-wide">
-        Our team
-      </h2>
+      <h2 className="text-primary text-4xl font-medium tracking-wide">Our team</h2>
       <div className="mt-8 grid grid-cols-2 gap-12 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {team.map((member) => (
           <div key={member.name} className="">
@@ -47,7 +45,7 @@ export function Team() {
               alt={member.name}
               width={120}
               height={120}
-              className="object-cover rounded-full aspect-square"
+              className="aspect-square rounded-full object-cover"
             />
             <h3 className="mt-3 font-semibold">{member.name}</h3>
             <p className="text-muted-foreground">{member.role}</p>
@@ -55,5 +53,5 @@ export function Team() {
         ))}
       </div>
     </section>
-  );
+  )
 }

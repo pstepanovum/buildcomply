@@ -2,15 +2,10 @@
 // FILE: (dashboard)/components/sections/faq.tsx
 //=======================================================
 
-import Link from 'next/link';
+import Link from 'next/link'
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/app/(landing)/components/ui/accordion';
-import { cn } from '@/lib/utils';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/app/(landing)/components/ui/accordion'
+import { cn } from '@/lib/utils'
 
 const categories = [
   {
@@ -29,7 +24,7 @@ const categories = [
       {
         question: 'How long does the analysis take?',
         answer:
-          'Most electrical plan analyses complete within 2-5 minutes, depending on the complexity and size of your drawings. You\'ll see real-time progress updates during the process.',
+          "Most electrical plan analyses complete within 2-5 minutes, depending on the complexity and size of your drawings. You'll see real-time progress updates during the process.",
       },
     ],
   },
@@ -57,7 +52,7 @@ const categories = [
     title: 'Troubleshooting',
     questions: [
       {
-        question: 'Why wasn\'t my plan analyzed properly?',
+        question: "Why wasn't my plan analyzed properly?",
         answer:
           'Ensure your PDF contains clear electrical drawings with readable text and component labels. Scanned images or poorly formatted PDFs may not analyze correctly. Try uploading a higher-quality version.',
       },
@@ -73,16 +68,16 @@ const categories = [
       },
     ],
   },
-];
+]
 
 export const DashboardFAQ = ({
   headerTag = 'h2',
   className,
   className2,
 }: {
-  headerTag?: 'h1' | 'h2';
-  className?: string;
-  className2?: string;
+  headerTag?: 'h1' | 'h2'
+  className?: string
+  className2?: string
 }) => {
   return (
     <section className={cn('py-28 lg:py-32', className)}>
@@ -90,13 +85,9 @@ export const DashboardFAQ = ({
         <div className={cn('mx-auto grid gap-16 lg:grid-cols-2', className2)}>
           <div className="space-y-4">
             {headerTag === 'h1' ? (
-              <h1 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
-                Need Help?
-              </h1>
+              <h1 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">Need Help?</h1>
             ) : (
-              <h2 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
-                Need Help?
-              </h2>
+              <h2 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">Need Help?</h2>
             )}
             <p className="text-muted-foreground max-w-md leading-snug font-medium lg:mx-auto">
               Learn how to use the dashboard effectively.{' '}
@@ -110,16 +101,12 @@ export const DashboardFAQ = ({
           <div className="grid gap-6 text-start">
             {categories.map((category, categoryIndex) => (
               <div key={category.title} className="">
-                <h3 className="text-muted-foreground border-b py-4 font-medium">
-                  {category.title}
-                </h3>
+                <h3 className="text-muted-foreground border-b py-4 font-medium">{category.title}</h3>
                 <Accordion type="single" collapsible className="w-full">
                   {category.questions.map((item, i) => (
                     <AccordionItem key={i} value={`${categoryIndex}-${i}`}>
                       <AccordionTrigger>{item.question}</AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                        {item.answer}
-                      </AccordionContent>
+                      <AccordionContent className="text-muted-foreground">{item.answer}</AccordionContent>
                     </AccordionItem>
                   ))}
                 </Accordion>
@@ -129,5 +116,5 @@ export const DashboardFAQ = ({
         </div>
       </div>
     </section>
-  );
-};
+  )
+}

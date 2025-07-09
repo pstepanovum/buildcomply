@@ -1,9 +1,9 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import Image from 'next/image'
+import Link from 'next/link'
 
-import Marquee from 'react-fast-marquee';
+import Marquee from 'react-fast-marquee'
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/utils'
 
 const Logos = () => {
   const topRowCompanies = [
@@ -35,7 +35,7 @@ const Logos = () => {
       height: 27,
       href: '#',
     },
-  ];
+  ]
 
   const bottomRowCompanies = [
     {
@@ -73,7 +73,7 @@ const Logos = () => {
       height: 28,
       href: '#',
     },
-  ];
+  ]
 
   return (
     <section className="pb-28 lg:pb-32">
@@ -82,9 +82,7 @@ const Logos = () => {
           <h2 className="mb-4 text-xl font-bold text-balance md:text-2xl lg:text-3xl">
             Trusted by permit professionals across South Florida.
             <br className="max-md:hidden" />
-            <span className="text-muted-foreground">
-              From contractors and engineers to municipal reviewers.
-            </span>
+            <span className="text-muted-foreground">From contractors and engineers to municipal reviewers.</span>
           </h2>
         </div>
 
@@ -93,43 +91,34 @@ const Logos = () => {
           <LogoRow companies={topRowCompanies} gridClassName="grid-cols-4" />
 
           {/* Bottom row - 5 logos */}
-          <LogoRow
-            companies={bottomRowCompanies}
-            gridClassName="grid-cols-5"
-            direction="right"
-          />
+          <LogoRow companies={bottomRowCompanies} gridClassName="grid-cols-5" direction="right" />
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default Logos;
+export default Logos
 
 type Company = {
-  name: string;
-  logo: string;
-  width: number;
-  height: number;
-  href: string;
-};
+  name: string
+  logo: string
+  width: number
+  height: number
+  href: string
+}
 
 type LogoRowProps = {
-  companies: Company[];
-  gridClassName: string;
-  direction?: 'left' | 'right';
-};
+  companies: Company[]
+  gridClassName: string
+  direction?: 'left' | 'right'
+}
 const LogoRow = ({ companies, gridClassName, direction }: LogoRowProps) => {
   return (
     <>
       {/* Desktop static version */}
       <div className="hidden md:block">
-        <div
-          className={cn(
-            'grid items-center justify-items-center gap-x-20 lg:gap-x-28',
-            gridClassName,
-          )}
-        >
+        <div className={cn('grid items-center justify-items-center gap-x-20 lg:gap-x-28', gridClassName)}>
           {companies.map((company, index) => (
             <Link href={company.href} target="_blank" key={index}>
               <Image
@@ -152,8 +141,7 @@ const LogoRow = ({ companies, gridClassName, direction }: LogoRowProps) => {
               href={company.href}
               target="_blank"
               key={index}
-              className="mx-8 inline-block transition-opacity hover:opacity-70"
-            >
+              className="mx-8 inline-block transition-opacity hover:opacity-70">
               <Image
                 src={company.logo}
                 alt={`${company.name} logo`}
@@ -166,5 +154,5 @@ const LogoRow = ({ companies, gridClassName, direction }: LogoRowProps) => {
         </Marquee>
       </div>
     </>
-  );
-};
+  )
+}

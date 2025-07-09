@@ -2,9 +2,9 @@
 // FILE: (landing)/(main)/(legal)/privacy/page.tsx
 //=========================================================
 
-'use client';
+'use client'
 
-import Privacy from './privacy.mdx';
+import Privacy from './privacy.mdx'
 
 const Page = () => {
   return (
@@ -13,7 +13,7 @@ const Page = () => {
         <Privacy />
       </article>
     </section>
-  );
-};
+  )
+}
 
-export default Page;
+export default Page

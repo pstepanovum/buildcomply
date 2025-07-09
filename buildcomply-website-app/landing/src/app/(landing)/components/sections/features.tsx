@@ -1,11 +1,11 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import Image from 'next/image'
+import Link from 'next/link'
 
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react'
 
-import { DashedLine } from '../dashed-line';
+import { DashedLine } from '../dashed-line'
 
-import { Card, CardContent } from '@/app/(landing)/components/ui/card';
+import { Card, CardContent } from '@/app/(landing)/components/ui/card'
 
 const items = [
   {
@@ -20,7 +20,7 @@ const items = [
     title: 'GIS-integrated compliance',
     image: '/features/overview-card.svg',
   },
-];
+]
 
 export const Features = () => {
   return (
@@ -40,7 +40,8 @@ export const Features = () => {
             Intelligent permit automation
           </h2>
           <p className="text-muted-foreground leading-snug font-medium">
-            BuildComply uses AI-powered pre-review to validate all permit types—POC, electrical, and more—against local standards, reducing rejection rates by 80-90% and streamlining approval workflows.
+            BuildComply uses AI-powered pre-review to validate all permit types—POC, electrical, and more—against local
+            standards, reducing rejection rates by 80-90% and streamlining approval workflows.
           </p>
         </div>
 
@@ -60,15 +61,8 @@ export const Features = () => {
                     <div className="from-background absolute inset-0 z-10 bg-linear-to-t via-transparent to-transparent" />
                   </div>
 
-                  <Link
-                    href="#"
-                    className={
-                      'group flex items-center justify-between gap-4 pe-4 pt-4 md:pe-6 md:pt-6'
-                    }
-                  >
-                    <h3 className="max-w-60 font-sans text-2xl leading-tight font-bold tracking-tight">
-                      {item.title}
-                    </h3>
+                  <Link href="#" className={'group flex items-center justify-between gap-4 pe-4 pt-4 md:pe-6 md:pt-6'}>
+                    <h3 className="max-w-60 font-sans text-2xl leading-tight font-bold tracking-tight">{item.title}</h3>
                     <div className="rounded-full border p-2">
                       <ChevronRight className="size-6 transition-transform group-hover:translate-x-1 lg:size-9" />
                     </div>
@@ -90,5 +84,5 @@ export const Features = () => {
         </Card>
       </div>
     </section>
-  );
-};
+  )
+}

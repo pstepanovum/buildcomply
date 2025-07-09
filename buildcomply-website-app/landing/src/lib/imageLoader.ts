@@ -1,23 +1,15 @@
 const normalizeSrc = (src: string) => {
-  return src.startsWith('/') ? src.slice(1) : src;
-};
+  return src.startsWith('/') ? src.slice(1) : src
+}
 
-export default function cloudflareLoader({
-  src,
-  width,
-  quality,
-}: {
-  src: string;
-  width: number;
-  quality?: number;
-}) {
+export default function cloudflareLoader({ src, width, quality }: { src: string; width: number; quality?: number }) {
   if (process.env.NODE_ENV === 'development') {
-    return `${src}?width=${width}`;
+    return `${src}?width=${width}`
   }
-  const params = [`width=${width}`];
+  const params = [`width=${width}`]
   if (quality) {
-    params.push(`quality=${quality}`);
+    params.push(`quality=${quality}`)
   }
-  const paramsString = params.join(',');
-  return `/cdn-cgi/image/${paramsString}/${normalizeSrc(src)}`;
+  const paramsString = params.join(',')
+  return `/cdn-cgi/image/${paramsString}/${normalizeSrc(src)}`
 }

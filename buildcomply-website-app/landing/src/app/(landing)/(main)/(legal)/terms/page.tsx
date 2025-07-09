@@ -2,9 +2,9 @@
 // FILE: (landing)/(main)/(legal)/privacy/page.tsx
 //=========================================================
 
-'use client';
+'use client'
 
-import Terms from './terms.mdx';
+import Terms from './terms.mdx'
 
 const Page = () => {
   return (
@@ -13,7 +13,7 @@ const Page = () => {
         <Terms />
       </article>
     </section>
-  );
-};
+  )
+}
 
-export default Page;
+export default Page

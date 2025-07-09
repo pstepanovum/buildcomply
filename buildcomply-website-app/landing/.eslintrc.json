@@ -9,14 +9,7 @@
     "plugin:jsx-a11y/recommended",
     "prettier"
   ],
-  "plugins": [
-    "@typescript-eslint",
-    "react",
-    "react-hooks",
-    "jsx-a11y",
-    "prettier",
-    "import"
-  ],
+  "plugins": ["@typescript-eslint", "react", "react-hooks", "jsx-a11y", "prettier", "import"],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "ecmaFeatures": {
@@ -52,39 +45,38 @@
     "@next/next/no-img-element": "off",
     "@next/next/no-html-link-for-pages": "error",
     "@next/next/no-sync-scripts": "error",
-    
+
     "react/react-in-jsx-scope": "off",
     "react/prop-types": "off",
     "react/jsx-no-constructed-context-values": "warn",
     "react/no-array-index-key": "warn",
     "react/display-name": "warn",
-    
+
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
-    
+
     "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
-    "@typescript-eslint/explicit-function-return-type": ["warn", { 
-      "allowExpressions": true,
-      "allowHigherOrderFunctions": true,
-      "allowTypedFunctionExpressions": true
-    }],
-    "@typescript-eslint/ban-ts-comment": ["warn", { 
-      "ts-ignore": "allow-with-description",
-      "minimumDescriptionLength": 10
-    }],
+    "@typescript-eslint/explicit-function-return-type": [
+      "warn",
+      {
+        "allowExpressions": true,
+        "allowHigherOrderFunctions": true,
+        "allowTypedFunctionExpressions": true
+      }
+    ],
+    "@typescript-eslint/ban-ts-comment": [
+      "warn",
+      {
+        "ts-ignore": "allow-with-description",
+        "minimumDescriptionLength": 10
+      }
+    ],
     "@typescript-eslint/no-explicit-any": "warn",
-    
+
     "import/order": [
       "error",
       {
-        "groups": [
-          "builtin",
-          "external",
-          "internal",
-          "parent",
-          "sibling",
-          "index"
-        ],
+        "groups": ["builtin", "external", "internal", "parent", "sibling", "index"],
         "pathGroups": [
           {
             "pattern": "react",
@@ -107,7 +99,7 @@
     ],
     "import/no-cycle": "warn",
     "import/no-duplicates": "error",
-    
+
     "jsx-a11y/anchor-is-valid": [
       "error",
       {
@@ -116,7 +108,7 @@
         "aspects": ["invalidHref", "preferButton"]
       }
     ],
-    
+
     "no-console": ["warn", { "allow": ["warn", "error"] }],
     "no-debugger": "warn",
     "no-alert": "warn"

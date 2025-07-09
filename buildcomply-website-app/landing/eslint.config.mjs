@@ -1,14 +1,14 @@
-import { FlatCompat } from '@eslint/eslintrc';
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { FlatCompat } from '@eslint/eslintrc'
+import { dirname } from 'path'
+import { fileURLToPath } from 'url'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 
 const compat = new FlatCompat({
   baseDirectory: __dirname,
   recommendedConfig: {},
-});
+})
 
 const eslintConfig = [
   {
@@ -32,10 +32,7 @@ const eslintConfig = [
       'react/display-name': 'off',
       'import/no-named-as-default-member': 'off',
       'react/react-in-jsx-scope': 'off',
-      '@typescript-eslint/ban-ts-comment': [
-        'error',
-        { 'ts-ignore': 'allow-with-description' },
-      ],
+      '@typescript-eslint/ban-ts-comment': ['error', { 'ts-ignore': 'allow-with-description' }],
       'jsx-a11y/no-static-element-interactions': 'off',
       'jsx-a11y/click-events-have-key-events': 'off',
       'jsx-a11y/no-noninteractive-element-interactions': 'off',
@@ -80,6 +77,6 @@ const eslintConfig = [
       ],
     },
   },
-];
+]
 
-export default eslintConfig;
+export default eslintConfig
