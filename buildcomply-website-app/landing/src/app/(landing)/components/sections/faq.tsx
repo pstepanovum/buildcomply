@@ -15,52 +15,57 @@ const categories = [
       {
         question: 'What is BuildComply?',
         answer:
-          'BuildComply is an innovative software company specializing in automated electrical permit verification through an AI-powered platform that integrates with DWG files. We streamline the electrical permitting process for contractors, building owners, and permit authorities, reducing verification time and costs while ensuring regulatory compliance.',
+          'BuildComply is a permit intelligence platform that automates and enhances permit approvals across all plan types. We specialize in reducing permit rejection rates and streamlining plan review workflows for POC (Point of Connection), electrical, and all other permit categories through AI-powered validation and compliance checking.',
       },
       {
         question: 'How does BuildComply work?',
         answer:
-          'Our platform leverages the AEC3PO ontology and advanced Large Language Models (LLMs) to extract data from electrical plans, check compliance with standards like the National Electrical Code (NEC), and generate actionable reports identifying issues and recommending fixes.',
+          'Our platform provides intelligent pre-review that validates plans before submission. We parse DWG and PDF files, perform geolocation validation using GIS data, run automated checklist compliance against local standards (like WASD requirements and NEC), and generate comprehensive reviewer packets to streamline the approval process.',
       },
       {
-        question: 'What are BuildComply\'s goals?',
+        question: 'What types of permits does BuildComply support?',
         answer:
-          'We aim to become a leader in automated compliance checking by 2027, targeting the growing demand for efficient permitting solutions in the AEC industry.',
-      },
-    ],
-  },
-  {
-    title: 'Technical Process',
-    questions: [
-      {
-        question: 'How does BuildComply extract data from DWG files?',
-        answer:
-          'We use AutoCAD APIs (e.g., AutoLISP, .NET) or tools like Autodesk Forge to extract data (e.g., component properties, wiring connections) from DWG files into JSON/CSV formats.',
-      },
-      {
-        question: 'How does BuildComply handle compliance checking?',
-        answer:
-          'We transform extracted data into RDF/Turtle or IFC formats compatible with AEC3PO, map DWG data to the ontology, encode electrical codes like NEC as rules, and then execute compliance checks using SPARQL queries or BCRL tools.',
-      },
-      {
-        question: 'What tools does BuildComply use?',
-        answer:
-          'Our technology stack includes AutoCAD, Autodesk Forge, Python (with libraries like rdflib and pandas), and Protégé for ontology management.',
+          'BuildComply supports all permit types, with specialized focus on POC permits for Miami-Dade WASD, electrical plans, and comprehensive multi-plan validation. Our system adapts to various local requirements and standards across different jurisdictions.',
       },
     ],
   },
   {
-    title: 'Implementation',
+    title: 'POC & Plan Review Process',
     questions: [
       {
-        question: 'How are electrical codes implemented in BuildComply?',
+        question: 'How does BuildComply help with POC permit approvals?',
         answer:
-          'We model electrical codes (e.g., NEC, local standards) in AEC3PO, defining rules like "minimum conductor size" using aec3po:NumericalCheckStatement and other ontology structures.',
+          'We guide applicants through POC submission requirements, validate connection placement against GIS and pipe data, ensure proper cleanout spacing and lateral configuration, verify service area boundaries, and check for easement compliance - all before the application reaches WASD reviewers.',
       },
       {
-        question: 'What type of reports does BuildComply generate?',
+        question: 'What common rejection issues does BuildComply prevent?',
         answer:
-          'We generate comprehensive compliance reports using aec3po:ComplianceVerificationReport structure, which are converted to PDF/HTML formats for easy access by stakeholders. These reports identify compliance issues and recommend fixes.',
+          'Our system catches missing or inaccurate site plans, incorrect cleanout placement, inconsistent documents, easement violations, outdated or unsealed drawings, improper restoration requirements, and connections outside service areas - filtering 80-90% of typical rejection triggers.',
+      },
+      {
+        question: 'How does BuildComply integrate with existing workflows?',
+        answer:
+          'We work collaboratively with permit reviewers to map exact workflows and decision points. Our system doesn\'t interfere with reviewer decisions but equips applicants with validated information and complete documentation before submission.',
+      },
+    ],
+  },
+  {
+    title: 'Technical Capabilities',
+    questions: [
+      {
+        question: 'What file formats does BuildComply support?',
+        answer:
+          'BuildComply processes DWG and PDF files, extracting plan geometry, component properties, and technical specifications. We integrate with GIS data, parcel information, and pipe databases to provide comprehensive validation.',
+      },
+      {
+        question: 'How does the AI learning system work?',
+        answer:
+          'Our platform analyzes historical permit submissions and rejection patterns to continuously improve. The system learns from past reviews to identify red flags and offer plan recommendations, becoming more accurate over time.',
+      },
+      {
+        question: 'What compliance standards does BuildComply check?',
+        answer:
+          'We validate against local standards including WASD POC requirements, National Electrical Code (NEC), municipal building codes, and jurisdiction-specific regulations. Our system adapts to different local requirements and updates as codes change.',
       },
     ],
   },

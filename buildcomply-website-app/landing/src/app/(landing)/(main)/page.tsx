@@ -1,3 +1,7 @@
+//===========================================================
+// FILE: (landing)/(main)/page.tsx
+//===========================================================
+
 import CreamContainer from '@/app/(landing)/components/layout/cream-container';
 import { FAQ } from '@/app/(landing)/components/sections/faq';
 import { Features } from '@/app/(landing)/components/sections/features';
@@ -12,9 +16,13 @@ export default function Home() {
     <>
       <CreamContainer className="via-muted to-muted/80">
         <Hero />
+        {/* 
+
         <Logos />
-        <Features />
+        <Features /> 
+        
         <ResourceAllocation />
+        */}
       </CreamContainer>
       <Testimonials />
       <CreamContainer variant="bottom">

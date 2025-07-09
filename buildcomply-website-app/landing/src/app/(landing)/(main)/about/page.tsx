@@ -1,8 +1,12 @@
+//=======================================================
+// FILE: (landing)/(main)/about/page.tsx
+//=======================================================
+
 import { DashedLine } from '@/app/(landing)/components/dashed-line';
 import CreamContainer from '@/app/(landing)/components/layout/cream-container';
 import About from '@/app/(landing)/components/sections/about';
 import { AboutHero } from '@/app/(landing)/components/sections/about-hero';
-import { Investors } from '@/app/(landing)/components/sections/investors';
+import { Team } from '@/app/(landing)/components/sections/team';
 
 export default function AboutPage() {
   return (
@@ -13,7 +17,7 @@ export default function AboutPage() {
         <About />
         <div className="pt-28 lg:pt-32">
           <DashedLine className="container max-w-5xl scale-x-115" />
-          <Investors />
+          <Team />
         </div>
       </div>
     </CreamContainer>

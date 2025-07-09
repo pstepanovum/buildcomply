@@ -1,21 +1,25 @@
+//===========================================================
+// FILE: (landing)/components/sections/about-hero.tsx
+//===========================================================
+
 import { DashedLine } from '@/app/(landing)/components/dashed-line';
 
 const stats = [
   {
-    value: '90%',
-    label: 'Faster permit reviews',
+    value: '85%',
+    label: 'Rejection rate reduction',
   },
   {
-    value: '100K+',
-    label: 'Code checks automated',
+    value: '1000+',
+    label: 'Permits validated',
   },
   {
-    value: '95%',
+    value: '98%',
     label: 'Accuracy rate',
   },
   {
     value: '24/7',
-    label: 'Compliance monitoring',
+    label: 'Pre-review validation',
   },
 ];
 
@@ -25,27 +29,26 @@ export function AboutHero() {
       <div className="container flex max-w-5xl flex-col justify-between gap-8 md:gap-20 lg:flex-row lg:items-center lg:gap-24 xl:gap-24">
         <div className="flex-[1.5]">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-            Revolutionizing electrical compliance
+            Revolutionizing permit approvals
           </h1>
 
           <p className="text-muted-foreground mt-5 font-sans text-2xl font-medium md:text-3xl lg:text-4xl">
-            AI-powered permit verification for the modern construction industry.
+            AI-powered permit intelligence for the modern construction industry.
           </p>
 
           <p className="text-muted-foreground mt-8 hidden max-w-lg space-y-6 text-lg font-medium text-balance md:block lg:mt-12">
-            BuildComply is transforming electrical permitting through automated
-            compliance checking. Our platform analyzes DWG files against the
-            National Electrical Code and local standards using advanced AI and
-            the AEC3PO ontology, delivering instant verification with actionable
-            insights.
+            BuildComply is transforming permit approvals through intelligent 
+            pre-review validation. Our platform analyzes POC, electrical, and 
+            all permit types against local standards like WASD requirements and 
+            NEC using advanced AI and GIS integration, delivering instant 
+            verification with actionable insights.
             <br />
             <br />
-            We're committed to eliminating the bottlenecks in electrical
-            permitting - reducing review times from days to minutes while
-            improving accuracy. Our technology integrates seamlessly with
-            existing AutoCAD workflows, helping contractors, engineers, and
-            building owners navigate complex compliance requirements with
-            confidence.
+            We're committed to eliminating the bottlenecks in permit approvals - 
+            reducing rejection rates by 80-90% while improving accuracy. Our 
+            technology integrates seamlessly with existing workflows, helping 
+            engineers, contractors, and reviewers navigate complex compliance 
+            requirements with confidence.
           </p>
         </div>
 

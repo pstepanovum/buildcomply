@@ -15,23 +15,23 @@ import { Button } from '@/app/(landing)/components/ui/button';
 
 const features = [
   {
-    title: 'Data Extraction',
-    description: 'Extract data from DWG files using AutoCAD APIs or Autodesk Forge.',
+    title: 'Plan Validation',
+    description: 'AI-powered pre-review validates POC, electrical, and all permit types before submission.',
     icon: CircleDot,
   },
   {
-    title: 'Regulation Encoding',
-    description: 'Model electrical codes in AEC3PO with defined compliance rules.',
+    title: 'GIS Integration',
+    description: 'Location-aware compliance checking with parcel and infrastructure data.',
     icon: Blend,
   },
   {
-    title: 'Compliance Checking',
-    description: 'Execute checks comparing data against encoded regulations.',
+    title: 'Smart Compliance',
+    description: 'Automated checklist verification against WASD, NEC, and local standards.',
     icon: Diamond,
   },
   {
-    title: 'Actionable Reports',
-    description: 'Generate detailed compliance reports with recommended fixes.',
+    title: 'Approval Analytics',
+    description: 'Comprehensive reports identifying issues and streamlining approvals.',
     icon: ChartNoAxesColumn,
   },
 ];
@@ -43,22 +43,22 @@ export default function Hero() {
         {/* Left side - Main content */}
         <div className="flex-1">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl md:whitespace-nowrap lg:text-6xl">
-            Automate electrical permits.
+            Streamline permit approvals.
           </h1>
 
           <p className="text-muted-foreground mt-5 font-sans text-2xl font-medium md:text-3xl lg:text-4xl">
-            BuildComply streamlines electrical permitting with AI-powered verification that ensures regulatory compliance.
+            BuildComply reduces rejection rates by 80-90% with AI-powered permit intelligence for all plan types.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button>Get started</Button>
-            <Link href="#">
+            <Link href="/about">
               <Button
                 variant="outline"
                 className="from-background h-auto gap-2 bg-linear-to-r to-transparent shadow-md"
               >
                 <span className="max-w-56 truncate text-start md:max-w-none">
-                  Reducing verification time and costs
+                  From POC to electrical and beyond
                 </span>
                 <ArrowRight className="stroke-3" />
               </Button>
@@ -93,13 +93,13 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mt-12 max-lg:ml-6 max-lg:h-[550px] max-lg:overflow-hidden md:mt-20 lg:container lg:mt-24">
-        <div className="relative h-[793px] w-full">
+      <div className="container mt-12 md:mt-20 lg:mt-24">
+        <div className="relative mx-auto aspect-video w-full max-w-6xl">
           <Image
-            src="/hero.webp"
-            alt="BuildComply AI-powered electrical permit verification platform"
+            src="/hero.png"
+            alt="BuildComply permit intelligence platform dashboard"
             fill
-            className="rounded-3xl object-cover object-left-top shadow-lg max-lg:rounded-tr-none"
+            className="rounded-3xl object-cover shadow-lg"
           />
         </div>
       </div>

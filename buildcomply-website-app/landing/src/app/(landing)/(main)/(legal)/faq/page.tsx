@@ -1,3 +1,7 @@
+//========================================================
+// FILE: (landing)/(main)/(legal)/faq/page.tsx
+//========================================================
+
 import React from 'react';
 
 import { DashedLine } from '@/app/(landing)/components/dashed-line';

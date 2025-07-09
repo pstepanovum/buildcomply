@@ -1,3 +1,7 @@
+//===========================================================
+// FILE: (landing)/components/layout/footer.tsx
+//===========================================================
+
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -9,15 +13,13 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
   const navigation = [
     { name: 'Platform', href: '/#features' },
-    { name: 'Use Cases', href: '/use-cases' },
-    { name: 'Technology', href: '/technology' },
+    { name: 'About', href: '/about' },
     { name: 'FAQ', href: '/faq' },
     { name: 'Contact', href: '/contact' },
   ];
 
   const social = [
-    { name: 'LinkedIn', href: '#' },
-    { name: 'GitHub', href: '#' },
+    { name: 'LinkedIn', href: 'https://linkedin.com/company/buildcomply' },
   ];
 
   const legal = [
@@ -26,18 +28,20 @@ export function Footer() {
   ];
 
   return (
-    <footer className="flex flex-col items-center gap-14 pt-28 lg:pt-32">
+    <footer className="flex flex-col items-center gap-14 pt-28 lg:pt-32 pb-16 lg:pb-20">
       <div className="container space-y-3 text-center">
         <h2 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
-          Streamline your electrical permitting
+          Streamline your permit approvals
         </h2>
         <p className="text-muted-foreground mx-auto max-w-xl leading-snug font-medium text-balance">
-          BuildComply reduces verification time and costs while ensuring regulatory compliance for electrical plans.
+          BuildComply reduces rejection rates and approval times while ensuring regulatory compliance for POC, electrical, and all permit types.
         </p>
         <div>
-          <Button size="lg" className="mt-4">
-            Request Demo
-          </Button>
+          <Link href="/signup">
+            <Button size="lg" className="mt-4">
+              Get Started
+            </Button>
+          </Link>
         </div>
       </div>
 
@@ -79,15 +83,10 @@ export function Footer() {
       </nav>
       <div className="container text-center text-muted-foreground text-sm mt-6">
         <p>© {currentYear} BuildComply. All rights reserved.</p>
-        <p className="mt-1">Powered by AEC3PO ontology and advanced AI technology.</p>
+        <p className="mt-1">Powered by permit intelligence and AI-driven plan validation.</p>
       </div>
-      <Image
-        src="/footer.svg"
-        alt="BuildComply"
-        width={1570}
-        height={375}
-        className="mt-10 md:mt-14 lg:mt-20"
-      />
+      
+
     </footer>
   );
 }

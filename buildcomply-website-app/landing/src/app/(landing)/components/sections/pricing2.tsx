@@ -15,22 +15,22 @@ interface FeatureSection {
   category: string;
   features: {
     name: string;
-    free: string | boolean;
-    startup: string | boolean;
+    starter: string | boolean;
+    professional: string | boolean;
     enterprise: string | boolean;
   }[];
 }
 
 const pricingPlans = [
   {
-    name: 'Free',
+    name: 'Starter',
     button: {
       text: 'Get started',
       variant: 'outline' as const,
     },
   },
   {
-    name: 'Startup',
+    name: 'Professional',
     button: {
       text: 'Get started',
       variant: 'outline' as const,
@@ -39,7 +39,7 @@ const pricingPlans = [
   {
     name: 'Enterprise',
     button: {
-      text: 'Get a demo',
+      text: 'Contact Sales',
       variant: 'outline' as const,
     },
   },
@@ -47,25 +47,54 @@ const pricingPlans = [
 
 const comparisonFeatures: FeatureSection[] = [
   {
-    category: 'Usage',
+    category: 'Usage Limits',
     features: [
       {
-        name: 'Members',
-        free: 'Unlimited',
-        startup: 'Unlimited',
+        name: 'Team Members',
+        starter: '5',
+        professional: 'Unlimited',
         enterprise: 'Unlimited',
       },
       {
-        name: 'Transactions',
-        free: '250',
-        startup: 'Unlimited',
+        name: 'Permit Reviews/Month',
+        starter: '25',
+        professional: 'Unlimited',
         enterprise: 'Unlimited',
       },
       {
-        name: 'Teams',
-        free: '2',
-        startup: 'Unlimited',
+        name: 'Projects',
+        starter: '10',
+        professional: 'Unlimited',
         enterprise: 'Unlimited',
+      },
+    ],
+  },
+  {
+    category: 'Plan Types',
+    features: [
+      {
+        name: 'POC Permits',
+        starter: true,
+        professional: true,
+        enterprise: true,
+      },
+      {
+        name: 'Electrical Plans',
+        starter: false,
+        professional: true,
+        enterprise: true,
+      },
+      {
+        name: 'Multi-Plan Validation',
+        starter: false,
+        professional: true,
+        enterprise: true,
+      },
+      {
+        name: 'Custom Plan Types',
+        starter: false,
+        professional: false,
+        enterprise: true,
       },
     ],
   },
@@ -73,46 +102,34 @@ const comparisonFeatures: FeatureSection[] = [
     category: 'Features',
     features: [
       {
-        name: 'Reporting',
-        free: true,
-        startup: true,
+        name: 'Basic Compliance Reports',
+        starter: true,
+        professional: true,
         enterprise: true,
       },
       {
-        name: 'Analytics',
-        free: true,
-        startup: true,
+        name: 'GIS Integration',
+        starter: false,
+        professional: true,
         enterprise: true,
       },
       {
-        name: 'Import and export',
-        free: true,
-        startup: true,
+        name: 'Historical Case Learning',
+        starter: false,
+        professional: true,
         enterprise: true,
       },
       {
-        name: 'Integrations',
-        free: true,
-        startup: true,
+        name: 'Custom Jurisdiction Rules',
+        starter: false,
+        professional: false,
         enterprise: true,
       },
       {
-        name: 'Mainline AI',
-        free: false,
-        startup: true,
+        name: 'API Access',
+        starter: false,
+        professional: false,
         enterprise: true,
-      },
-      {
-        name: 'Admin roles',
-        free: false,
-        startup: false,
-        enterprise: false,
-      },
-      {
-        name: 'Audit log',
-        free: false,
-        startup: false,
-        enterprise: false,
       },
     ],
   },
@@ -120,29 +137,35 @@ const comparisonFeatures: FeatureSection[] = [
     category: 'Support',
     features: [
       {
+        name: 'Email Support',
+        starter: true,
+        professional: true,
+        enterprise: true,
+      },
+      {
         name: 'Priority Support',
-        free: true,
-        startup: true,
+        starter: false,
+        professional: true,
         enterprise: true,
       },
       {
-        name: 'Account Manager',
-        free: false,
-        startup: false,
+        name: 'Dedicated Account Manager',
+        starter: false,
+        professional: false,
         enterprise: true,
       },
       {
-        name: 'Uptime SLA',
-        free: false,
-        startup: false,
+        name: 'SLA Guarantee',
+        starter: false,
+        professional: false,
         enterprise: true,
       },
     ],
   },
 ];
 
-const Pricing2 = () => {
-  const [selectedPlan, setSelectedPlan] = useState(1); // Default to Startup plan
+const PricingComparison = () => {
+  const [selectedPlan, setSelectedPlan] = useState(1); // Default to Professional plan
 
   return (
     <section className="pb-28 lg:py-32">
@@ -245,8 +268,8 @@ const FeatureSections = ({ selectedPlan }: { selectedPlan: number }) => (
               <div className="flex items-center gap-1 py-4 md:border-b">
                 {(() => {
                   const value = [
-                    feature.free,
-                    feature.startup,
+                    feature.starter,
+                    feature.professional,
                     feature.enterprise,
                   ][selectedPlan];
                   return typeof value === 'boolean' ? (
@@ -264,7 +287,7 @@ const FeatureSections = ({ selectedPlan }: { selectedPlan: number }) => (
             </div>
             {/* Desktop View - All Plans */}
             <div className="hidden md:col-span-3 md:grid md:grid-cols-3 md:gap-4">
-              {[feature.free, feature.startup, feature.enterprise].map(
+              {[feature.starter, feature.professional, feature.enterprise].map(
                 (value, i) => (
                   <div
                     key={i}
@@ -291,4 +314,4 @@ const FeatureSections = ({ selectedPlan }: { selectedPlan: number }) => (
   </>
 );
 
-export default Pricing2;
+export default PricingComparison;

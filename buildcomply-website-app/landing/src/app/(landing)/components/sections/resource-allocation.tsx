@@ -6,13 +6,13 @@ import { cn } from '@/lib/utils';
 
 const topItems = [
   {
-    title: 'Reusable issue templates.',
+    title: 'Smart permit templates.',
     description:
-      'Draft lightning-fast documents with our Smart Instructions and Templates.',
+      'Pre-configured validation rules for POC, electrical, and custom permit types.',
     images: [
       {
         src: '/resource-allocation/templates.webp',
-        alt: 'Issue template interface',
+        alt: 'Permit template interface',
         width: 495,
         height: 186,
       },
@@ -22,37 +22,37 @@ const topItems = [
     fade: [''],
   },
   {
-    title: 'Simplify your stack.',
-    description: 'No more Confluence, SharePoint, or Microsoft Word.',
+    title: 'Replace your permit stack.',
+    description: 'No more manual reviews, paper forms, or disconnected systems.',
     images: [
-      { src: '/logos/jira.svg', alt: 'Jira logo', width: 48, height: 48 },
-      { src: '/logos/excel.svg', alt: 'Excel logo', width: 48, height: 48 },
+      { src: '/logos/jira.svg', alt: 'Manual processes', width: 48, height: 48 },
+      { src: '/logos/excel.svg', alt: 'Spreadsheets', width: 48, height: 48 },
       {
         src: '/logos/notion.svg',
-        alt: 'Notion logo',
+        alt: 'Document management',
         width: 48,
         height: 48,
       },
-      { src: '/logos/word.svg', alt: 'Word logo', width: 48, height: 48 },
+      { src: '/logos/word.svg', alt: 'Paper forms', width: 48, height: 48 },
       {
         src: '/logos/monday.svg',
-        alt: 'Monday logo',
+        alt: 'Project tracking',
         width: 48,
         height: 48,
       },
       {
         src: '/logos/drive.svg',
-        alt: 'Google Drive logo',
+        alt: 'File storage',
         width: 48,
         height: 48,
       },
       {
         src: '/logos/jira.svg',
-        alt: 'Jira logo',
+        alt: 'Review workflows',
         width: 48,
         height: 48,
       },
-      { src: '/logos/asana.svg', alt: 'Asana logo', width: 48, height: 48 },
+      { src: '/logos/asana.svg', alt: 'Task management', width: 48, height: 48 },
     ],
     className:
       'flex-1 [&>.title-container]:mb-5 md:[&>.title-container]:mb-8 md:[&>.title-container]:translate-x-2 xl:[&>.title-container]:translate-x-4 [&>.title-container]:translate-x-0',
@@ -62,13 +62,13 @@ const topItems = [
 
 const bottomItems = [
   {
-    title: 'Graveyard it.',
+    title: 'Rejection analytics.',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.',
+      'Learn from historical patterns to prevent common permit rejection issues.',
     images: [
       {
         src: '/resource-allocation/graveyard.webp',
-        alt: 'Graveyard interface',
+        alt: 'Rejection analytics interface',
         width: 305,
         height: 280,
       },
@@ -78,13 +78,13 @@ const bottomItems = [
     fade: ['bottom'],
   },
   {
-    title: 'Task discussions.',
+    title: 'Reviewer collaboration.',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      'Streamlined communication between applicants and permit reviewers.',
     images: [
       {
         src: '/resource-allocation/discussions.webp',
-        alt: 'Task discussions interface',
+        alt: 'Reviewer collaboration interface',
         width: 320,
         height: 103,
       },
@@ -94,13 +94,13 @@ const bottomItems = [
     fade: [''],
   },
   {
-    title: 'Notifications.',
+    title: 'Real-time validation.',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.',
+      'Instant feedback on plan compliance before submission to authorities.',
     images: [
       {
         src: '/resource-allocation/notifications.webp',
-        alt: 'Notifications interface',
+        alt: 'Real-time validation interface',
         width: 305,
         height: 280,
       },
@@ -113,10 +113,10 @@ const bottomItems = [
 
 export const ResourceAllocation = () => {
   return (
-    <section id="resource-allocation" className="pb-28 lg:pb-32">
+    <section id="multi-plan-support" className="pb-28 lg:pb-32">
       <div className="">
         <h2 className="container text-center text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl lg:text-6xl">
-          Mainline your resource allocation and execution
+          Streamline your permit workflows and approvals
         </h2>
 
         <div className="mt-8 md:mt-12 lg:mt-20">

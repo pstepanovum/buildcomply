@@ -9,40 +9,38 @@ import { Card, CardContent } from '@/app/(landing)/components/ui/card';
 
 const items = [
   {
-    title: 'AI-powered code verification',
+    title: 'POC permit intelligence',
     image: '/features/triage-card.svg',
   },
   {
-    title: 'Seamless DWG integration',
+    title: 'Multi-plan validation',
     image: '/features/cycle-card.svg',
   },
   {
-    title: 'Actionable compliance reports',
+    title: 'GIS-integrated compliance',
     image: '/features/overview-card.svg',
   },
 ];
 
 export const Features = () => {
   return (
-    <section id="feature-modern-teams" className="pb-28 lg:pb-32">
+    <section id="feature-permit-intelligence" className="pb-28 lg:pb-32">
       <div className="container">
         {/* Top dashed line with text */}
         <div className="relative flex items-center justify-center">
           <DashedLine className="text-muted-foreground" />
           <span className="bg-muted text-muted-foreground absolute px-3 font-mono text-sm font-medium tracking-wide max-md:hidden">
-            VERIFY ONCE. APPROVE FASTER.
+            SUBMIT ONCE. APPROVE FASTER.
           </span>
         </div>
 
         {/* Content */}
         <div className="mx-auto mt-10 grid max-w-4xl items-center gap-3 md:gap-0 lg:mt-24 lg:grid-cols-2">
           <h2 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
-            Streamlined electrical permitting
+            Intelligent permit automation
           </h2>
           <p className="text-muted-foreground leading-snug font-medium">
-            BuildComply leverages AEC3PO ontology and advanced Large Language Models
-            to automate compliance verification, reducing permitting time and ensuring
-            regulatory adherence with minimal effort.
+            BuildComply uses AI-powered pre-review to validate all permit types—POC, electrical, and more—against local standards, reducing rejection rates by 80-90% and streamlining approval workflows.
           </p>
         </div>
 

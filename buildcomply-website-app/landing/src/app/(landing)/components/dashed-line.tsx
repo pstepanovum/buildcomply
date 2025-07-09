@@ -1,3 +1,7 @@
+//===========================================================
+// FILE: (landing)/components/dashed-line.tsx
+//===========================================================
+
 import { cn } from '@/lib/utils';
 
 interface DashedLineProps {

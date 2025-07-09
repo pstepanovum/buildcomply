@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 import { Check } from 'lucide-react';
 
@@ -11,27 +12,29 @@ import { cn } from '@/lib/utils';
 
 const plans = [
   {
-    name: 'Basic',
-    monthlyPrice: '$149',
-    yearlyPrice: '$119',
-    description: 'For small contractors',
+    name: 'Starter',
+    monthlyPrice: '$199',
+    yearlyPrice: '$159',
+    description: 'For small contractors and engineers',
     features: [
-      'Up to 10 projects per month',
-      'NEC compliance verification',
-      'Basic violation reports',
-      'AutoCAD DWG support',
+      'Up to 25 permit reviews per month',
+      'POC permit validation',
+      'Basic compliance reports',
+      'DWG and PDF plan support',
+      'Email support',
     ],
   },
   {
     name: 'Professional',
-    monthlyPrice: '$299',
-    yearlyPrice: '$249',
+    monthlyPrice: '$399',
+    yearlyPrice: '$319',
     features: [
-      'All Basic features and...',
-      'Unlimited projects',
-      'Custom code libraries',
-      'Advanced report customization',
-      'Integration with permit systems',
+      'All Starter features and...',
+      'Unlimited permit reviews',
+      'Multi-plan type support (POC, electrical, etc.)',
+      'GIS integration and geolocation validation',
+      'Advanced compliance analytics',
+      'WASD and NEC standards library',
       'Priority support',
     ],
   },
@@ -41,28 +44,40 @@ const plans = [
     yearlyPrice: 'Custom',
     features: [
       'All Professional features and...',
-      'On-premise deployment',
-      'Custom LLM integration',
-      'Multi-jurisdiction support',
+      'Custom jurisdiction integration',
+      'White-label deployment',
       'API access for integrations',
+      'Historical case learning',
       'Dedicated solution architect',
+      'SLA guarantees',
     ],
   },
 ];
 
 export const Pricing = ({ className }: { className?: string }) => {
   const [isAnnual, setIsAnnual] = useState(true);
+  const router = useRouter();
+
+  const handleGetStarted = (planName: string) => {
+    if (planName === 'Enterprise') {
+      // For enterprise, could navigate to contact page or open contact modal
+      router.push('/contact');
+    } else {
+      // For Starter and Professional plans, navigate to signup
+      router.push('/signup');
+    }
+  };
 
   return (
-    <section className={cn('py-28 lg:py-32', className)}>
+    <section className={cn('py-18 lg:py-22', className)}>
       <div className="container max-w-5xl">
         <div className="space-y-4 text-center">
           <h2 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
             Pricing
           </h2>
           <p className="text-muted-foreground mx-auto max-w-xl leading-snug font-medium text-balance">
-            Streamline your electrical permitting process with BuildComply.
-            Choose the plan that fits your verification needs, from small projects
+            Streamline your permit approval process with BuildComply.
+            Choose the plan that fits your permit review needs, from small projects
             to enterprise-wide implementations.
           </p>
         </div>
@@ -121,6 +136,7 @@ export const Pricing = ({ className }: { className?: string }) => {
                 <Button
                   className="w-fit"
                   variant={plan.name === 'Professional' ? 'default' : 'outline'}
+                  onClick={() => handleGetStarted(plan.name)}
                 >
                   {plan.name === 'Enterprise' ? 'Contact Sales' : 'Get started'}
                 </Button>

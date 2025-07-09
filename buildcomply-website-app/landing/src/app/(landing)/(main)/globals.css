@@ -200,11 +200,17 @@
   }
 }
 
-html,
-body {
-  overflow-x: hidden;
-  scroll-behavior: smooth;
+html {
+  overflow-y: scroll; /* Force scrollbar to always show */
 }
-body {
-  position: relative;
+
+/* Alternative: Use scrollbar-gutter for modern browsers */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Or combine both for maximum compatibility */
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
 }

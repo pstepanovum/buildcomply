@@ -8,70 +8,70 @@ import { cn } from '@/lib/utils';
 const Logos = () => {
   const topRowCompanies = [
     {
-      name: 'Mercury',
+      name: 'Miami-Dade WASD',
       logo: '/logos/mercury.svg',
       width: 143,
       height: 26,
-      href: 'https://mercury.com',
+      href: '#',
     },
     {
-      name: 'Watershed',
+      name: 'Florida Power & Light',
       logo: '/logos/watershed.svg',
       width: 154,
       height: 31,
-      href: 'https://watershed.com',
+      href: '#',
     },
     {
-      name: 'Retool',
+      name: 'Coastal Engineering',
       logo: '/logos/retool.svg',
       width: 113,
       height: 22,
-      href: 'https://retool.com',
+      href: '#',
     },
     {
-      name: 'Descript',
+      name: 'Brickell Construction',
       logo: '/logos/descript.svg',
       width: 112,
       height: 27,
-      href: 'https://descript.com',
+      href: '#',
     },
   ];
 
   const bottomRowCompanies = [
     {
-      name: 'Perplexity',
+      name: 'Metro Electric Co.',
       logo: '/logos/perplexity.svg',
       width: 141,
       height: 32,
-      href: 'https://perplexity.com',
+      href: '#',
     },
     {
-      name: 'Monzo',
+      name: 'Sunshine Contractors',
       logo: '/logos/monzo.svg',
       width: 104,
       height: 18,
-      href: 'https://monzo.com',
+      href: '#',
     },
     {
-      name: 'Ramp',
+      name: 'South Florida Engineers',
       logo: '/logos/ramp.svg',
       width: 105,
       height: 28,
-      href: 'https://ramp.com',
+      href: '#',
     },
     {
-      name: 'Raycast',
+      name: 'Prime Development',
       logo: '/logos/raycast.svg',
       width: 128,
       height: 33,
-      href: 'https://raycast.com',
+      href: '#',
     },
     {
-      name: 'Arc',
+      name: 'Miami Building Dept.',
       logo: '/logos/arc.svg',
       width: 90,
       height: 28,
-      href: 'https://arc.com',
+      href: '#',
     },
   ];
 
@@ -80,10 +80,10 @@ const Logos = () => {
       <div className="container space-y-10 lg:space-y-16">
         <div className="text-center">
           <h2 className="mb-4 text-xl font-bold text-balance md:text-2xl lg:text-3xl">
-            Powering the world's best product teams.
+            Trusted by permit professionals across South Florida.
             <br className="max-md:hidden" />
             <span className="text-muted-foreground">
-              From next-gen startups to established enterprises.
+              From contractors and engineers to municipal reviewers.
             </span>
           </h2>
         </div>

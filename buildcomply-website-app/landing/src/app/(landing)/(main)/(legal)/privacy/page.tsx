@@ -1,3 +1,7 @@
+//=========================================================
+// FILE: (landing)/(main)/(legal)/privacy/page.tsx
+//=========================================================
+
 'use client';
 
 import Privacy from './privacy.mdx';

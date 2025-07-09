@@ -1,3 +1,7 @@
+//===========================================================
+// FILE: (landing)/(main)/layout.tsx
+//===========================================================
+
 import { DM_Mono, Inter } from 'next/font/google';
 import localFont from 'next/font/local';
 
@@ -5,8 +9,8 @@ import type { Metadata } from 'next';
 
 import { Footer } from '@/app/(landing)/components/layout/footer';
 import Navbar from '@/app/(landing)/components/layout/navbar';
-
 import { ThemeProvider } from '@/app/(landing)/components/theme-provider';
+import { AuthProvider } from '@/contexts/AuthContext';
 import './globals.css';
 
 const dmSans = localFont({
@@ -64,20 +68,22 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: 'BuildComply - AI-Powered Electrical Permit Verification',
+    default: 'BuildComply - Permit Intelligence Platform',
     template: '%s | BuildComply',
   },
   description:
-    'Automate electrical code compliance with our AI-powered platform. Analyze DWG files against NEC standards instantly with 95% accuracy.',
+    'AI-powered permit validation for POC, electrical, and all permit types. Reduce rejection rates by 80-90% with intelligent pre-review and GIS integration.',
   keywords: [
+    'permit intelligence',
+    'POC permits',
+    'WASD approval',
     'electrical permitting',
-    'NEC compliance',
-    'AI code checking',
-    'DWG analysis',
-    'AEC3PO',
+    'permit validation',
+    'GIS integration',
+    'AI compliance',
+    'Miami-Dade permits',
     'construction technology',
-    'electrical engineering',
-    'automated compliance',
+    'permit automation',
   ],
   authors: [{ name: 'BuildComply Team' }],
   creator: 'BuildComply',
@@ -98,24 +104,24 @@ export const metadata: Metadata = {
     shortcut: [{ url: '/favicon/favicon.ico' }],
   },
   openGraph: {
-    title: 'BuildComply - AI-Powered Electrical Permit Verification',
+    title: 'BuildComply - Permit Intelligence Platform',
     description:
-      'Automate electrical code compliance with our AI-powered platform. Analyze DWG files against NEC standards instantly with 95% accuracy.',
+      'AI-powered permit validation for POC, electrical, and all permit types. Reduce rejection rates by 80-90% with intelligent pre-review and GIS integration.',
     siteName: 'BuildComply',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'BuildComply - AI-Powered Electrical Permit Verification',
+        alt: 'BuildComply - Permit Intelligence Platform',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BuildComply - AI-Powered Electrical Permit Verification',
+    title: 'BuildComply - Permit Intelligence Platform',
     description:
-      'Automate electrical code compliance with our AI-powered platform. Analyze DWG files against NEC standards instantly with 95% accuracy.',
+      'AI-powered permit validation for POC, electrical, and all permit types. Reduce rejection rates by 80-90% with intelligent pre-review and GIS integration.',
     images: ['/og-image.jpg'],
     creator: '@buildcomply',
   },
@@ -132,18 +138,20 @@ export default function RootLayout({
       <body
         className={`min-h-screen ${dmSans.variable} ${dmMono.variable} ${inter.variable} antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </ThemeProvider>
+        <AuthProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <div className="flex flex-col min-h-screen">
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );

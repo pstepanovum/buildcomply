@@ -1,10 +1,14 @@
+//===========================================================
+// FILE: (landing)/components/layout/navbar.tsx
+//===========================================================
+
 'use client';
 
 import { useState } from 'react';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 import { ChevronRight } from 'lucide-react';
 
@@ -18,6 +22,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/app/(landing)/components/ui/navigation-menu';
+import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 
 const ITEMS = [
@@ -27,15 +32,20 @@ const ITEMS = [
     href: '#features',
     dropdownItems: [
       {
-        title: 'Modern product teams',
-        href: '/#feature-modern-teams',
+        title: 'Permit Intelligence',
+        href: '/#feature-permit-intelligence',
         description:
-          'Mainline is built on the habits that make the best product teams successful',
+          'AI-powered pre-review system that validates plans before submission',
       },
       {
-        title: 'Resource Allocation',
-        href: '/#resource-allocation',
-        description: 'Mainline your resource allocation and execution',
+        title: 'Multi-Plan Support',
+        href: '/#multi-plan-support',
+        description: 'Comprehensive validation for POC, electrical, and all permit types',
+      },
+      {
+        title: 'Plan Validation',
+        href: '/#plan-validation',
+        description: 'Automated checklist compliance and GIS-integrated verification',
       },
     ],
   },
@@ -44,10 +54,23 @@ const ITEMS = [
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
 ];
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, userProfile, loading } = useAuth();
+
+  const handleLoginClick = () => {
+    // If user is already authenticated, redirect to dashboard
+    if (user && userProfile) {
+      router.push('/dashboard');
+    } else {
+      // Otherwise go to login page
+      router.push('/login');
+    }
+  };
 
   return (
     <header className="bg-background/70 absolute top-5 left-1/2 z-50 w-[min(90%,700px)] -translate-x-1/2 rounded-full border backdrop-blur-md lg:top-12">
@@ -55,9 +78,9 @@ const Navbar = () => {
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <Image
             src="/logo.svg"
-            alt="logo"
-            width={94}
-            height={18}
+            alt="BuildComply logo"
+            width={120}
+            height={30}
             className="dark:invert"
           />
         </Link>
@@ -115,11 +138,13 @@ const Navbar = () => {
         {/* Auth Buttons */}
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
-          <Link href="https://buildcomply-website.vercel.app/login" className="max-lg:hidden">
-            <Button variant="outline">
-              <span className="relative z-10">Login</span>
+          <div className="max-lg:hidden">
+            <Button variant="outline" onClick={handleLoginClick} disabled={loading}>
+              <span className="relative z-10">
+                {loading ? 'Loading...' : user && userProfile ? 'Dashboard' : 'Login'}
+              </span>
             </Button>
-          </Link>
+          </div>
 
           {/* Hamburger Menu Button (Mobile Only) */}
           <button
@@ -221,6 +246,21 @@ const Navbar = () => {
               </Link>
             ),
           )}
+          
+          {/* Mobile Auth Button */}
+          <div className="pt-4">
+            <Button 
+              variant="outline" 
+              className="w-full" 
+              onClick={() => {
+                handleLoginClick();
+                setIsMenuOpen(false);
+              }}
+              disabled={loading}
+            >
+              {loading ? 'Loading...' : user && userProfile ? 'Dashboard' : 'Login'}
+            </Button>
+          </div>
         </nav>
       </div>
     </header>

@@ -17,60 +17,46 @@ import { cn } from '@/lib/utils';
 
 const items = [
   {
-    quote: "BuildComply reduced our permit approval time by 40% on the first project.",
-    author: 'Amy Chase',
-    role: 'Project Manager',
-    company: 'Atlas Electric',
-    image: '/testimonials/amy-chase.webp',
+    quote: "We built BuildComply to solve the permit rejection problem that costs the industry billions. Our AI catches compliance issues before they become costly delays.",
+    author: 'Alejandro Barriga',
+    role: 'CEO & Founder',
+    company: 'BuildComply',
+    image: '/testimonials/alejandro-barriga.webp',
   },
   {
-    quote: 'The automated NEC compliance checks caught issues we would have missed.',
-    author: 'Jonas Kotara',
-    role: 'Lead Electrical Engineer',
-    company: 'Volt Systems',
-    image: '/testimonials/jonas-kotara.webp',
+    quote: 'Our AI models understand permit requirements better than any system before. We\'re revolutionizing how compliance validation works.',
+    author: 'Pavel Stepanov',
+    role: 'CTO & AI Developer',
+    company: 'BuildComply',
+    image: '/testimonials/pavel-stepanov.webp',
   },
   {
-    quote: 'Getting permits approved used to be our biggest bottleneck. Not anymore.',
-    author: 'Kevin Yam',
-    role: 'Founder',
-    company: 'Power Design Co.',
-    image: '/testimonials/kevin-yam.webp',
+    quote: 'The business strategy behind BuildComply focuses on creating real value for permit professionals while scaling efficiently.',
+    author: 'Brian Park',
+    role: 'Business Development',
+    company: 'BuildComply',
+    image: '/testimonials/brian-park.webp',
   },
   {
-    quote: 'The DWG integration saved us countless hours of manual verification.',
-    author: 'Kundo Marta',
-    role: 'Building Inspector',
-    company: 'Metro Code Authority',
-    image: '/testimonials/kundo-marta.webp',
+    quote: 'Our finance and growth strategies ensure BuildComply can serve the entire construction industry at scale.',
+    author: 'Brandon Nunez',
+    role: 'Finance & Growth',
+    company: 'BuildComply',
+    image: '/testimonials/brandon-nunez.webp',
   },
   {
-    quote: "BuildComply reduced our permit approval time by 40% on the first project.",
-    author: 'Amy Chase',
-    role: 'Project Manager',
-    company: 'Atlas Electric',
-    image: '/testimonials/amy-chase.webp',
+    quote: 'Real estate and data analysis expertise drives our understanding of what the permitting industry truly needs.',
+    author: 'Naomi Ghaliai',
+    role: 'Real Estate & Data Analysis',
+    company: 'BuildComply',
+    image: '/testimonials/naomi-ghaliai.webp',
   },
   {
-    quote: 'The automated NEC compliance checks caught issues we would have missed.',
-    author: 'Jonas Kotara',
-    role: 'Lead Electrical Engineer',
-    company: 'Volt Systems',
-    image: '/testimonials/jonas-kotara.webp',
-  },
-  {
-    quote: 'Getting permits approved used to be our biggest bottleneck. Not anymore.',
-    author: 'Kevin Yam',
-    role: 'Founder',
-    company: 'Power Design Co.',
-    image: '/testimonials/kevin-yam.webp',
-  },
-  {
-    quote: 'The DWG integration saved us countless hours of manual verification.',
-    author: 'Kundo Marta',
-    role: 'Building Inspector',
-    company: 'Metro Code Authority',
-    image: '/testimonials/kundo-marta.webp',
+    quote: 'Technology integration is key to making BuildComply seamlessly fit into existing workflows and processes.',
+    author: 'Sam Mitchel',
+    role: 'Business Technology',
+    company: 'BuildComply',
+    image: '/testimonials/sam-mitchel.webp',
   },
 ];
 
@@ -87,15 +73,15 @@ export const Testimonials = ({
         <div className="container">
           <div className="space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight md:text-4xl lg:text-5xl">
-              Trusted by electrical professionals
+              Meet the BuildComply team
             </h2>
             <p className="text-muted-foreground max-w-md leading-snug font-medium">
-              BuildComply accelerates the permitting process for contractors,
-              engineers, and building officials by automating compliance verification
-              and identifying issues before submission.
+              Our diverse team combines deep industry expertise with cutting-edge
+              technology to transform how permit compliance works. We're building
+              the future of construction permitting.
             </p>
             <Button variant="outline" className="shadow-md">
-              Read our Success Stories <ArrowRight className="size-4" />
+              Learn About Our Mission <ArrowRight className="size-4" />
             </Button>
           </div>
 

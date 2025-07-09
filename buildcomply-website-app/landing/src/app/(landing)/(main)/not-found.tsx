@@ -1,3 +1,7 @@
+//===================================================================
+// FILE: (landing)/(main)/not-found.tsx
+//===================================================================
+
 import Link from 'next/link';
 
 import { ArrowLeft } from 'lucide-react';
