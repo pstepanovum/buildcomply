@@ -1,8 +1,16 @@
-const normalizeSrc = (src: string) => {
+const normalizeSrc = (src: string): string => {
   return src.startsWith('/') ? src.slice(1) : src
 }
 
-export default function cloudflareLoader({ src, width, quality }: { src: string; width: number; quality?: number }) {
+export default function cloudflareLoader({
+  src,
+  width,
+  quality,
+}: {
+  src: string
+  width: number
+  quality?: number
+}): string {
   if (process.env.NODE_ENV === 'development') {
     return `${src}?width=${width}`
   }

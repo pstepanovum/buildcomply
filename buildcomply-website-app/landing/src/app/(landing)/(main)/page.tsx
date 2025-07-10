@@ -2,16 +2,18 @@
 // FILE: (landing)/(main)/page.tsx
 //===========================================================
 
+import type { FC } from 'react'
+
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 import { FAQ } from '@/app/(landing)/components/sections/faq'
-import { Features } from '@/app/(landing)/components/sections/features'
+// import { Features } from '@/app/(landing)/components/sections/features'
 import Hero from '@/app/(landing)/components/sections/hero'
-import Logos from '@/app/(landing)/components/sections/logos'
+// import Logos from '@/app/(landing)/components/sections/logos'
 import { Pricing } from '@/app/(landing)/components/sections/pricing'
-import { ResourceAllocation } from '@/app/(landing)/components/sections/resource-allocation'
-import { Testimonials } from '@/app/(landing)/components/sections/testimonials'
+// import { ResourceAllocation } from '@/app/(landing)/components/sections/resource-allocation'
+// import { Testimonials } from '@/app/(landing)/components/sections/testimonials'
 
-export default function Home() {
+const Home: FC = () => {
   return (
     <>
       <CreamContainer className="via-muted to-muted/80">
@@ -24,7 +26,7 @@ export default function Home() {
         <ResourceAllocation />
         */}
       </CreamContainer>
-      <Testimonials />
+      {/*  <Testimonials /> */}
       <CreamContainer variant="bottom">
         <Pricing />
         <FAQ />
@@ -32,3 +34,5 @@ export default function Home() {
     </>
   )
 }
+
+export default Home

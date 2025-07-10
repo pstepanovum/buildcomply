@@ -2,14 +2,15 @@
 // FILE: (landing)/components/layout/footer.tsx
 //===========================================================
 
-import Image from 'next/image'
+import type { FC } from 'react'
+
 import Link from 'next/link'
 
 import { ArrowUpRight } from 'lucide-react'
 
 import { Button } from '@/app/(landing)/components/ui/button'
 
-export function Footer() {
+export const Footer: FC = () => {
   const currentYear = new Date().getFullYear()
   const navigation = [
     { name: 'Platform', href: '/#features' },
@@ -48,7 +49,7 @@ export function Footer() {
         <ul className="flex flex-wrap items-center justify-center gap-6">
           {navigation.map((item) => (
             <li key={item.name}>
-              <Link href={item.href as any} className="font-medium transition-opacity hover:opacity-75">
+              <Link href={item.href} className="font-medium transition-opacity hover:opacity-75">
                 {item.name}
               </Link>
             </li>
@@ -56,7 +57,7 @@ export function Footer() {
           {social.map((item) => (
             <li key={item.name}>
               <Link
-                href={item.href as any}
+                href={item.href}
                 className="flex items-center gap-0.5 font-medium transition-opacity hover:opacity-75">
                 {item.name} <ArrowUpRight className="size-4" />
               </Link>
@@ -66,9 +67,7 @@ export function Footer() {
         <ul className="flex flex-wrap items-center justify-center gap-6">
           {legal.map((item) => (
             <li key={item.name}>
-              <Link
-                href={item.href as any}
-                className="text-muted-foreground text-sm transition-opacity hover:opacity-75">
+              <Link href={item.href} className="text-muted-foreground text-sm transition-opacity hover:opacity-75">
                 {item.name}
               </Link>
             </li>

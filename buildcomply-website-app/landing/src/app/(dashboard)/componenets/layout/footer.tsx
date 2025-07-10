@@ -5,6 +5,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { FC } from 'react'
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -15,7 +16,7 @@ import { ArrowUpRight } from 'lucide-react'
 import ProfileModal from '@/app/(dashboard)/componenets/sections/profile'
 import SettingsModal from '@/app/(dashboard)/componenets/sections/settings'
 
-export function DashboardFooter() {
+export const DashboardFooter: FC = () => {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false)
   const router = useRouter()
@@ -27,7 +28,7 @@ export function DashboardFooter() {
     {
       name: 'Settings',
       href: '#',
-      onClick: () => setIsSettingsModalOpen(true),
+      onClick: (): void => setIsSettingsModalOpen(true),
     },
     { name: 'Help', href: '/dashboard/help' },
   ]
@@ -43,7 +44,7 @@ export function DashboardFooter() {
     { name: 'Terms of Service', href: '/terms' },
   ]
 
-  const handleNavClick = (item: (typeof navigation)[0]) => {
+  const handleNavClick = (item: (typeof navigation)[0]): void => {
     if (item.onClick) {
       item.onClick()
     } else {
@@ -74,7 +75,7 @@ export function DashboardFooter() {
                 <li key={item.name}>
                   {item.onClick ? (
                     <button
-                      onClick={() => handleNavClick(item)}
+                      onClick={(): void => handleNavClick(item)}
                       className="text-muted-foreground hover:text-foreground cursor-pointer text-sm transition-colors">
                       {item.name}
                     </button>
@@ -128,10 +129,10 @@ export function DashboardFooter() {
       </div>
 
       {/* Profile Modal */}
-      <ProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} />
+      <ProfileModal isOpen={isProfileModalOpen} onClose={(): void => setIsProfileModalOpen(false)} />
 
       {/* Settings Modal */}
-      <SettingsModal isOpen={isSettingsModalOpen} onClose={() => setIsSettingsModalOpen(false)} />
+      <SettingsModal isOpen={isSettingsModalOpen} onClose={(): void => setIsSettingsModalOpen(false)} />
     </footer>
   )
 }

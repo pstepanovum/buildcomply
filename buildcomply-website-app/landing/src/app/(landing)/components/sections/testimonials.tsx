@@ -1,3 +1,5 @@
+import React from 'react'
+
 import Image from 'next/image'
 
 import { ArrowRight } from 'lucide-react'
@@ -70,7 +72,7 @@ export const Testimonials = ({
 }: {
   className?: string
   dashedLineClassName?: string
-}) => {
+}): React.ReactElement => {
   return (
     <>
       <section className={cn('py-28 lg:py-32', className)}>
@@ -94,9 +96,9 @@ export const Testimonials = ({
               }}
               className="w-full">
               <CarouselContent className="">
-                {items.map((testimonial, index) => (
+                {items.map((testimonial) => (
                   <CarouselItem
-                    key={index}
+                    key={testimonial.author}
                     className="xl:basis-1/3.5 grow basis-4/5 sm:basis-3/5 md:basis-2/5 lg:basis-[28%] 2xl:basis-[24%]">
                     <Card className="bg-muted h-full overflow-hidden border-none">
                       <CardContent className="flex h-full flex-col p-0">

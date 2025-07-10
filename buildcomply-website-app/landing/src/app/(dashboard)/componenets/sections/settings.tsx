@@ -5,13 +5,12 @@
 'use client'
 
 import { useState } from 'react'
+import type { FC } from 'react'
 
-import { Settings, Bell, Mail, Shield, Trash2, AlertTriangle, FileText, Building, MapPin, Download } from 'lucide-react'
+import { Settings, Bell, Shield, Trash2, AlertTriangle, Download } from 'lucide-react'
 
 import { Button } from '@/app/(landing)/components/ui/button'
-import { Input } from '@/app/(landing)/components/ui/input'
 import { Modal, ModalHeader, ModalTitle } from '@/app/(landing)/components/ui/modal'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/app/(landing)/components/ui/select'
 import { Switch } from '@/app/(landing)/components/ui/switch'
 import { useAuth } from '@/contexts/AuthContext'
 import { cn } from '@/lib/utils'
@@ -28,7 +27,7 @@ const sidebarItems = [
   { id: 'account', label: 'Account', icon: Trash2 },
 ]
 
-export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
+const SettingsModal: FC<SettingsModalProps> = ({ isOpen, onClose }) => {
   const { userProfile, user } = useAuth()
   const [activeTab, setActiveTab] = useState('notifications')
   const [isUpdating, setIsUpdating] = useState(false)
@@ -48,18 +47,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
     pushNotifications: true,
   })
 
-  // Preferences
-  const [preferences, setPreferences] = useState({
-    defaultPermitType: 'poc',
-    jurisdictionFocus: 'miami-dade',
-    autoSaveReports: true,
-    detailedAnalysis: true,
-    gisIntegration: true,
-    necVersion: '2020',
-    reportFormat: 'detailed',
-  })
-
-  const handleSaveNotifications = async () => {
+  const handleSaveNotifications = async (): Promise<void> => {
     setIsUpdating(true)
     setError(null)
     setSuccess(null)
@@ -68,14 +56,15 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
       // Save to Firebase
       // await updateUserNotificationSettings(user.uid, notifications);
       setSuccess('Notification preferences saved successfully')
-    } catch (error) {
+    } catch (err) {
+      console.error('Failed to save notification settings:', err)
       setError('Failed to save notification settings')
     } finally {
       setIsUpdating(false)
     }
   }
 
-  const handleSavePreferences = async () => {
+  const handleSavePreferences = async (): Promise<void> => {
     setIsUpdating(true)
     setError(null)
     setSuccess(null)
@@ -84,14 +73,15 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
       // Save to Firebase
       // await updateUserPreferences(user.uid, preferences);
       setSuccess('Preferences saved successfully')
-    } catch (error) {
+    } catch (err) {
+      console.error('Failed to save preferences:', err)
       setError('Failed to save preferences')
     } finally {
       setIsUpdating(false)
     }
   }
 
-  const handleExportData = async () => {
+  const handleExportData = async (): Promise<void> => {
     try {
       setIsUpdating(true)
       // Export user data from Firebase
@@ -106,14 +96,15 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
       link.click()
       URL.revokeObjectURL(url)
       setSuccess('Data exported successfully')
-    } catch (error) {
+    } catch (err) {
+      console.error('Failed to export data:', err)
       setError('Failed to export data')
     } finally {
       setIsUpdating(false)
     }
   }
 
-  const handleDeleteAccount = async () => {
+  const handleDeleteAccount = async (): Promise<void> => {
     if (!showDeleteConfirm) {
       setShowDeleteConfirm(true)
       return
@@ -125,7 +116,8 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
       // await deleteUserAccount(user.uid);
       // This would typically redirect to login or landing page
       setSuccess('Account deletion initiated')
-    } catch (error) {
+    } catch (err) {
+      console.error('Failed to delete account:', err)
       setError('Failed to delete account')
     } finally {
       setIsUpdating(false)
@@ -133,7 +125,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
     }
   }
 
-  const renderContent = () => {
+  const renderContent = (): React.JSX.Element | null => {
     switch (activeTab) {
       case 'notifications':
         return (
@@ -160,7 +152,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     </div>
                     <Switch
                       checked={notifications.permitValidation}
-                      onCheckedChange={(checked) =>
+                      onCheckedChange={(checked): void =>
                         setNotifications((prev) => ({ ...prev, permitValidation: checked }))
                       }
                     />
@@ -173,7 +165,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     </div>
                     <Switch
                       checked={notifications.complianceAlerts}
-                      onCheckedChange={(checked) =>
+                      onCheckedChange={(checked): void =>
                         setNotifications((prev) => ({ ...prev, complianceAlerts: checked }))
                       }
                     />
@@ -200,7 +192,9 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     </div>
                     <Switch
                       checked={notifications.emailDigest}
-                      onCheckedChange={(checked) => setNotifications((prev) => ({ ...prev, emailDigest: checked }))}
+                      onCheckedChange={(checked): void =>
+                        setNotifications((prev) => ({ ...prev, emailDigest: checked }))
+                      }
                     />
                   </div>
 
@@ -244,15 +238,15 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                 <div className="bg-muted/30 rounded-lg border p-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium">Active Permit Type</label>
+                      <span className="text-sm font-medium">Active Permit Type</span>
                       <span className="bg-background rounded border px-2 py-1 text-sm">POC (Point of Connection)</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium">Jurisdiction</label>
+                      <span className="text-sm font-medium">Jurisdiction</span>
                       <span className="bg-background rounded border px-2 py-1 text-sm">Miami-Dade County</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium">Standards</label>
+                      <span className="text-sm font-medium">Standards</span>
                       <span className="bg-background rounded border px-2 py-1 text-sm">WASD Requirements</span>
                     </div>
                   </div>
@@ -389,7 +383,10 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                     </p>
 
                     {!showDeleteConfirm ? (
-                      <Button variant="destructive" onClick={() => setShowDeleteConfirm(true)} disabled={isUpdating}>
+                      <Button
+                        variant="destructive"
+                        onClick={(): void => setShowDeleteConfirm(true)}
+                        disabled={isUpdating}>
                         Delete Account
                       </Button>
                     ) : (
@@ -401,7 +398,10 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                           <Button variant="destructive" onClick={handleDeleteAccount} disabled={isUpdating}>
                             {isUpdating ? 'Deleting...' : 'Yes, Delete My Account'}
                           </Button>
-                          <Button variant="outline" onClick={() => setShowDeleteConfirm(false)} disabled={isUpdating}>
+                          <Button
+                            variant="outline"
+                            onClick={(): void => setShowDeleteConfirm(false)}
+                            disabled={isUpdating}>
                             Cancel
                           </Button>
                         </div>
@@ -442,7 +442,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
               return (
                 <button
                   key={item.id}
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={(): void => setActiveTab(item.id)}
                   className={cn(
                     'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors',
                     isActive
@@ -463,3 +463,5 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
     </Modal>
   )
 }
+
+export default SettingsModal

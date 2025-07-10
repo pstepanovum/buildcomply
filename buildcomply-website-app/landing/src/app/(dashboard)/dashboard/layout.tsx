@@ -5,12 +5,11 @@
 'use client'
 
 import { useEffect } from 'react'
+import type { FC } from 'react'
 
 import { Inter } from 'next/font/google'
 import localFont from 'next/font/local'
 import { useRouter } from 'next/navigation'
-
-import type { Metadata } from 'next'
 
 import DashboardNavbar from '@/app/(dashboard)/componenets/layout/dashboard-navbar'
 import { DashboardFooter } from '@/app/(dashboard)/componenets/layout/footer'
@@ -45,11 +44,15 @@ const inter = Inter({
   variable: '--font-inter',
 })
 
-function DashboardContent({ children }: { children: React.ReactNode }) {
+interface DashboardContentProps {
+  children: React.ReactNode
+}
+
+const DashboardContent: FC<DashboardContentProps> = ({ children }): React.ReactElement | null => {
   const { user, userProfile, loading } = useAuth()
   const router = useRouter()
 
-  useEffect(() => {
+  useEffect((): void => {
     if (!loading && !user) {
       router.push('/login')
     }
@@ -79,11 +82,11 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
   )
 }
 
-export default function DashboardLayout({
-  children,
-}: Readonly<{
+interface DashboardLayoutProps {
   children: React.ReactNode
-}>) {
+}
+
+const DashboardLayout: FC<DashboardLayoutProps> = ({ children }): React.ReactElement => {
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
@@ -99,3 +102,5 @@ export default function DashboardLayout({
     </html>
   )
 }
+
+export default DashboardLayout

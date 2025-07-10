@@ -10,9 +10,9 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 })
 
-export async function POST(request: NextRequest) {
+export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
-    console.log('=== PDF Analysis API Called ===')
+    console.warn('=== PDF Analysis API Called ===')
 
     const formData = await request.formData()
     const file = formData.get('file') as File
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 })
     }
 
-    console.log('📄 File received:', {
+    console.warn('📄 File received:', {
       name: file.name,
       type: file.type,
       size: `${(file.size / 1024 / 1024).toFixed(2)} MB`,
@@ -37,11 +37,11 @@ export async function POST(request: NextRequest) {
     const bytes = await file.arrayBuffer()
     const buffer = Buffer.from(bytes)
 
-    console.log('📊 PDF buffer created, size:', buffer.length, 'bytes')
+    console.warn('📊 PDF buffer created, size:', buffer.length, 'bytes')
 
     // Extract text from PDF
     const extractedText = await extractTextFromPDF(buffer)
-    console.log('📝 Text extraction result:', {
+    console.warn('📝 Text extraction result:', {
       textLength: extractedText.length,
       hasContent: extractedText.length > 0,
       preview: extractedText.substring(0, 200) + '...',
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
     // Analyze with OpenAI using extracted text
     const analysis = await analyzeWithOpenAI(file.name, extractedText)
 
-    console.log('✅ Analysis completed:', {
+    console.warn('✅ Analysis completed:', {
       compliance: analysis.compliance,
       issueCount: analysis.statistics.criticalCount + analysis.statistics.warningCount,
     })
@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
 
 async function extractTextFromPDF(buffer: Buffer): Promise<string> {
   try {
-    console.log('🔍 Starting PDF text extraction...')
+    console.warn('🔍 Starting PDF text extraction...')
 
     // Simple PDF text extraction using basic buffer analysis
     // This works for text-based PDFs without external dependencies
@@ -83,7 +83,7 @@ async function extractTextFromPDF(buffer: Buffer): Promise<string> {
     let extractedText = ''
 
     if (textMatches) {
-      console.log(`📄 Found ${textMatches.length} PDF streams`)
+      console.warn(`📄 Found ${textMatches.length} PDF streams`)
 
       textMatches.forEach((stream, index) => {
         try {
@@ -118,9 +118,9 @@ async function extractTextFromPDF(buffer: Buffer): Promise<string> {
           }
         } catch (streamError) {
           if (streamError instanceof Error) {
-            console.log(`⚠️ Error processing stream ${index}:`, streamError.message)
+            console.warn(`⚠️ Error processing stream ${index}:`, streamError.message)
           } else {
-            console.log(`⚠️ Error processing stream ${index}:`, streamError)
+            console.warn(`⚠️ Error processing stream ${index}:`, streamError)
           }
         }
       })
@@ -133,7 +133,7 @@ async function extractTextFromPDF(buffer: Buffer): Promise<string> {
       .trim()
 
     if (extractedText.length === 0) {
-      console.log('⚠️ No text content extracted using basic method')
+      console.warn('⚠️ No text content extracted using basic method')
 
       // Try to extract metadata and object information
       const metadataMatches = pdfString.match(/\/Title\s*\((.*?)\)/)
@@ -171,7 +171,7 @@ async function extractTextFromPDF(buffer: Buffer): Promise<string> {
         `While text extraction was limited, the file contains electrical drawing data that requires visual analysis.`
     }
 
-    console.log('📊 PDF extraction result:', {
+    console.warn('📊 PDF extraction result:', {
       textLength: extractedText.length,
       preview: extractedText.substring(0, 200) + '...',
       method: 'basic_buffer_analysis',
@@ -189,8 +189,24 @@ async function extractTextFromPDF(buffer: Buffer): Promise<string> {
   }
 }
 
-async function analyzeWithOpenAI(fileName: string, extractedText: string) {
-  console.log('🤖 Starting OpenAI analysis...')
+interface OpenAIAnalysisResult {
+  compliance: 'passed' | 'failed' | 'review_required'
+  summary: string
+  issues: Array<{
+    type: 'critical' | 'warning'
+    code: string
+    message: string
+    location: string
+    recommendation: string
+  }>
+  statistics: {
+    criticalCount: number
+    warningCount: number
+  }
+}
+
+async function analyzeWithOpenAI(fileName: string, extractedText: string): Promise<OpenAIAnalysisResult> {
+  console.warn('🤖 Starting OpenAI analysis...')
 
   // Check if we have a valid API key
   if (
@@ -198,7 +214,7 @@ async function analyzeWithOpenAI(fileName: string, extractedText: string) {
     process.env.OPENAI_API_KEY.startsWith('sk_test_') ||
     process.env.OPENAI_API_KEY === 'your_openai_api_key_here'
   ) {
-    console.log('⚠️ No valid OpenAI API key found')
+    console.warn('⚠️ No valid OpenAI API key found')
     throw new Error('OpenAI API key not configured. Please add a valid API key to analyze electrical plans.')
   }
 
@@ -240,7 +256,7 @@ Respond in JSON format only:
 `
 
   try {
-    console.log('📤 Sending request to OpenAI...')
+    console.warn('📤 Sending request to OpenAI...')
 
     const completion = await openai.chat.completions.create({
       model: 'gpt-4o',
@@ -262,7 +278,7 @@ Please provide a detailed analysis based on the available information.`,
       temperature: 0.1,
     })
 
-    console.log('📥 Received response from OpenAI')
+    console.warn('📥 Received response from OpenAI')
 
     const response = completion.choices[0]?.message?.content
 
@@ -270,20 +286,20 @@ Please provide a detailed analysis based on the available information.`,
       throw new Error('No response from OpenAI')
     }
 
-    console.log('🔍 Parsing OpenAI response...')
+    console.warn('🔍 Parsing OpenAI response...')
 
     try {
       // Try to parse JSON response
       const jsonMatch = response.match(/\{[\s\S]*\}/)
       if (jsonMatch) {
         const parsed = JSON.parse(jsonMatch[0])
-        console.log('✅ Successfully parsed JSON response')
+        console.warn('✅ Successfully parsed JSON response')
         return parsed
       }
       throw new Error('No JSON found in response')
     } catch (parseError) {
       console.error('❌ JSON parsing failed:', parseError)
-      console.log('📝 Raw response:', response)
+      console.warn('📝 Raw response:', response)
 
       // Create structured response from text
       return createStructuredResponse(response, extractedText.length > 0)
@@ -294,8 +310,8 @@ Please provide a detailed analysis based on the available information.`,
   }
 }
 
-function createStructuredResponse(responseText: string, hadTextContent: boolean) {
-  console.log('🛠️ Creating structured response from text')
+function createStructuredResponse(responseText: string, hadTextContent: boolean): OpenAIAnalysisResult {
+  console.warn('🛠️ Creating structured response from text')
 
   // Analyze the response text for indicators
   const lowerResponse = responseText.toLowerCase()

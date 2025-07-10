@@ -2,6 +2,8 @@
 // FILE: (landing)/(main)/not-found.tsx
 //===================================================================
 
+import type { FC } from 'react'
+
 import Link from 'next/link'
 
 import { ArrowLeft } from 'lucide-react'
@@ -9,7 +11,7 @@ import { ArrowLeft } from 'lucide-react'
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 import { Button } from '@/app/(landing)/components/ui/button'
 
-export default function NotFound() {
+const NotFound: FC = () => {
   return (
     <CreamContainer>
       <div className="container flex min-h-[70vh] flex-col items-center justify-center py-28 text-center lg:min-h-[80vh] lg:py-32">
@@ -39,3 +41,5 @@ export default function NotFound() {
     </CreamContainer>
   )
 }
+
+export default NotFound

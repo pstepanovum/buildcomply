@@ -2,6 +2,8 @@
 // FILE: (landing)/components/dashed-line.tsx
 //===========================================================
 
+import type { FC } from 'react'
+
 import { cn } from '@/lib/utils'
 
 interface DashedLineProps {
@@ -9,7 +11,7 @@ interface DashedLineProps {
   className?: string
 }
 
-export const DashedLine = ({ orientation = 'horizontal', className }: DashedLineProps) => {
+export const DashedLine: FC<DashedLineProps> = ({ orientation = 'horizontal', className }) => {
   const isHorizontal = orientation === 'horizontal'
 
   return (

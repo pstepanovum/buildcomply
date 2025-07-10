@@ -1,3 +1,5 @@
+import type { FC } from 'react'
+
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -30,7 +32,7 @@ const features = [
   },
 ]
 
-export default function Hero() {
+const Hero: FC = () => {
   return (
     <section className="py-28 lg:py-32 lg:pt-44">
       <div className="container flex flex-col justify-between gap-8 md:gap-14 lg:flex-row lg:gap-20">
@@ -89,3 +91,5 @@ export default function Hero() {
     </section>
   )
 }
+
+export default Hero

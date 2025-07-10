@@ -12,7 +12,7 @@ type CreamContainerProps = {
   className?: string
 }
 
-const CreamContainer = ({ children, variant = 'top', className }: CreamContainerProps) => {
+const CreamContainer = ({ children, variant = 'top', className }: CreamContainerProps): React.ReactElement => {
   return (
     <div
       className={cn(

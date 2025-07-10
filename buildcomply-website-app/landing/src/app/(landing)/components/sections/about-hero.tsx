@@ -2,6 +2,8 @@
 // FILE: (landing)/components/sections/about-hero.tsx
 //===========================================================
 
+import type { FC } from 'react'
+
 import { DashedLine } from '@/app/(landing)/components/dashed-line'
 
 const stats = [
@@ -23,7 +25,7 @@ const stats = [
   },
 ]
 
-export function AboutHero() {
+export const AboutHero: FC = () => {
   return (
     <section className="">
       <div className="container flex max-w-5xl flex-col justify-between gap-8 md:gap-20 lg:flex-row lg:items-center lg:gap-24 xl:gap-24">

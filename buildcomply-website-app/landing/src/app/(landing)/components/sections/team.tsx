@@ -1,3 +1,5 @@
+import React, { FC } from 'react'
+
 import Image from 'next/image'
 
 const team = [
@@ -33,7 +35,7 @@ const team = [
   },
 ]
 
-export function Team() {
+export const Team: FC = () => {
   return (
     <section className="container max-w-5xl py-12">
       <h2 className="text-primary text-4xl font-medium tracking-wide">Our team</h2>

@@ -5,6 +5,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { FC } from 'react'
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -54,14 +55,14 @@ const ITEMS = [
   { label: 'Contact', href: '/contact' },
 ]
 
-const Navbar = () => {
+const Navbar: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const pathname = usePathname()
   const router = useRouter()
   const { user, userProfile, loading } = useAuth()
 
-  const handleLoginClick = () => {
+  const handleLoginClick = (): void => {
     // If user is already authenticated, redirect to dashboard
     if (user && userProfile) {
       router.push('/dashboard')
@@ -75,7 +76,7 @@ const Navbar = () => {
     <header className="bg-background/70 absolute top-5 left-1/2 z-50 w-[min(90%,700px)] -translate-x-1/2 rounded-full border backdrop-blur-md lg:top-12">
       <div className="flex items-center justify-between px-6 py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <Image src="/logo.svg" alt="BuildComply logo" width={120} height={30} className="dark:invert" />
+          <Image src="/logo.png" alt="BuildComply logo" width={120} height={30} className="dark:invert" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -93,7 +94,7 @@ const Navbar = () => {
                         <li key={item.title}>
                           <NavigationMenuLink asChild>
                             <Link
-                              href={item.href as any}
+                              href={item.href}
                               className="group hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex items-center gap-4 rounded-md p-3 leading-none no-underline outline-hidden transition-colors select-none">
                               <div className="space-y-1.5 transition-transform duration-300 group-hover:translate-x-1">
                                 <div className="text-sm leading-none font-medium">{item.title}</div>
@@ -111,7 +112,7 @@ const Navbar = () => {
               ) : (
                 <NavigationMenuItem key={link.label} className="">
                   <Link
-                    href={link.href as any}
+                    href={link.href}
                     className={cn(
                       'relative bg-transparent px-1.5 text-sm font-medium',
                       pathname === link.href && 'text-muted-foreground',
@@ -138,7 +139,7 @@ const Navbar = () => {
           {/* Hamburger Menu Button (Mobile Only) */}
           <button
             className="text-muted-foreground relative flex size-8 lg:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            onClick={(): void => setIsMenuOpen(!isMenuOpen)}>
             <span className="sr-only">Open main menu</span>
             <div className="absolute top-1/2 left-1/2 block w-[18px] -translate-x-1/2 -translate-y-1/2">
               <span
@@ -166,7 +167,7 @@ const Navbar = () => {
             link.dropdownItems ? (
               <div key={link.label} className="py-4 first:pt-0 last:pb-0">
                 <button
-                  onClick={() => setOpenDropdown(openDropdown === link.label ? null : link.label)}
+                  onClick={(): void => setOpenDropdown(openDropdown === link.label ? null : link.label)}
                   className="text-primary flex w-full items-center justify-between text-base font-medium">
                   {link.label}
                   <ChevronRight
@@ -185,9 +186,9 @@ const Navbar = () => {
                     {link.dropdownItems.map((item) => (
                       <Link
                         key={item.title}
-                        href={item.href as any}
+                        href={item.href}
                         className="group hover:bg-accent block rounded-md p-2 transition-colors"
-                        onClick={() => {
+                        onClick={(): void => {
                           setIsMenuOpen(false)
                           setOpenDropdown(null)
                         }}>
@@ -204,12 +205,12 @@ const Navbar = () => {
             ) : (
               <Link
                 key={link.label}
-                href={link.href as any}
+                href={link.href}
                 className={cn(
                   'text-primary hover:text-primary/80 py-4 text-base font-medium transition-colors first:pt-0 last:pb-0',
                   pathname === link.href && 'text-muted-foreground',
                 )}
-                onClick={() => setIsMenuOpen(false)}>
+                onClick={(): void => setIsMenuOpen(false)}>
                 {link.label}
               </Link>
             ),
@@ -220,7 +221,7 @@ const Navbar = () => {
             <Button
               variant="outline"
               className="w-full"
-              onClick={() => {
+              onClick={(): void => {
                 handleLoginClick()
                 setIsMenuOpen(false)
               }}

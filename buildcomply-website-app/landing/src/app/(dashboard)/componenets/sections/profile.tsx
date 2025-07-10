@@ -5,6 +5,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { FC } from 'react'
 
 import { useRouter } from 'next/navigation'
 
@@ -28,7 +29,7 @@ const sidebarItems = [
   { id: 'subscription', label: 'Subscription', icon: CreditCard },
 ]
 
-export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
+const ProfileModal: FC<ProfileModalProps> = ({ isOpen, onClose }) => {
   const { userProfile, user } = useAuth()
   const router = useRouter()
   const [activeTab, setActiveTab] = useState('account')
@@ -47,7 +48,7 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
     confirmPassword: '',
   })
 
-  const handleUpdateName = async (e: React.FormEvent) => {
+  const handleUpdateName = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     setIsUpdating(true)
     setError(null)
@@ -58,14 +59,15 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
       // await updateUserProfile(nameForm.name);
 
       setSuccess('Name updated successfully')
-    } catch (error) {
+    } catch (err) {
+      console.error('Failed to update name:', err)
       setError('Failed to update name')
     } finally {
       setIsUpdating(false)
     }
   }
 
-  const handleUpdatePassword = async (e: React.FormEvent) => {
+  const handleUpdatePassword = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
 
     if (passwordForm.newPassword !== passwordForm.confirmPassword) {
@@ -92,31 +94,32 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
         confirmPassword: '',
       })
       setSuccess('Password updated successfully')
-    } catch (error) {
+    } catch (err) {
+      console.error('Failed to update password:', err)
       setError('Failed to update password')
     } finally {
       setIsUpdating(false)
     }
   }
 
-  const handleUpgradeClick = () => {
+  const handleUpgradeClick = (): void => {
     onClose() // Close the modal first
     router.push('/upgrade') // Navigate to upgrade page
   }
 
-  const handleManageSubscription = () => {
+  const handleManageSubscription = (): void => {
     onClose() // Close the modal first
     router.push('/upgrade') // Navigate to upgrade page for management
   }
 
-  const handleViewPlans = () => {
+  const handleViewPlans = (): void => {
     onClose() // Close the modal first
     router.push('/upgrade') // Navigate to upgrade page to view plans
   }
 
   const isFreeTier = !userProfile?.subscriptionTier || userProfile?.subscriptionTier === 'free'
 
-  const renderContent = () => {
+  const renderContent = (): React.JSX.Element | null => {
     switch (activeTab) {
       case 'account':
         return (
@@ -127,18 +130,23 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
             </div>
             <form onSubmit={handleUpdateName} className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Full Name</label>
+                <label htmlFor="name-input" className="text-sm font-medium">
+                  Full Name
+                </label>
                 <Input
+                  id="name-input"
                   value={nameForm.name}
-                  onChange={(e) => setNameForm({ name: e.target.value })}
+                  onChange={(e): void => setNameForm({ name: e.target.value })}
                   placeholder="Enter your full name"
                   disabled={isUpdating}
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Email Address</label>
-                <Input value={user?.email || ''} disabled className="bg-muted" />
+                <label htmlFor="email-input" className="text-sm font-medium">
+                  Email Address
+                </label>
+                <Input id="email-input" value={user?.email || ''} disabled className="bg-muted" />
                 <p className="text-muted-foreground text-xs">Email cannot be changed</p>
               </div>
 
@@ -165,33 +173,42 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
             </div>
             <form onSubmit={handleUpdatePassword} className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium">Current Password</label>
+                <label htmlFor="current-password" className="text-sm font-medium">
+                  Current Password
+                </label>
                 <Input
+                  id="current-password"
                   type="password"
                   value={passwordForm.currentPassword}
-                  onChange={(e) => setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))}
+                  onChange={(e): void => setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))}
                   placeholder="Enter current password"
                   disabled={isUpdating}
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">New Password</label>
+                <label htmlFor="new-password" className="text-sm font-medium">
+                  New Password
+                </label>
                 <Input
+                  id="new-password"
                   type="password"
                   value={passwordForm.newPassword}
-                  onChange={(e) => setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))}
+                  onChange={(e): void => setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))}
                   placeholder="Enter new password"
                   disabled={isUpdating}
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Confirm New Password</label>
+                <label htmlFor="confirm-password" className="text-sm font-medium">
+                  Confirm New Password
+                </label>
                 <Input
+                  id="confirm-password"
                   type="password"
                   value={passwordForm.confirmPassword}
-                  onChange={(e) => setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))}
+                  onChange={(e): void => setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))}
                   placeholder="Confirm new password"
                   disabled={isUpdating}
                 />
@@ -299,7 +316,7 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
               return (
                 <button
                   key={item.id}
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={(): void => setActiveTab(item.id)}
                   className={cn(
                     'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors',
                     isActive
@@ -320,3 +337,5 @@ export default function ProfileModal({ isOpen, onClose }: ProfileModalProps) {
     </Modal>
   )
 }
+
+export default ProfileModal

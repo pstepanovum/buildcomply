@@ -1,3 +1,5 @@
+import type { FC } from 'react'
+
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -9,20 +11,23 @@ import { Card, CardContent } from '@/app/(landing)/components/ui/card'
 
 const items = [
   {
+    id: 'poc-permit-intelligence',
     title: 'POC permit intelligence',
     image: '/features/triage-card.svg',
   },
   {
+    id: 'multi-plan-validation',
     title: 'Multi-plan validation',
     image: '/features/cycle-card.svg',
   },
   {
+    id: 'gis-integrated-compliance',
     title: 'GIS-integrated compliance',
     image: '/features/overview-card.svg',
   },
 ]
 
-export const Features = () => {
+export const Features: FC = () => {
   return (
     <section id="feature-permit-intelligence" className="pb-28 lg:pb-32">
       <div className="container">
@@ -49,7 +54,7 @@ export const Features = () => {
         <Card className="mt-8 rounded-3xl md:mt-12 lg:mt-20">
           <CardContent className="flex p-0 max-md:flex-col">
             {items.map((item, i) => (
-              <div key={i} className="flex flex-1 max-md:flex-col">
+              <div key={item.id} className="flex flex-1 max-md:flex-col">
                 <div className="flex-1 p-4 pe-0! md:p-6">
                   <div className="relative aspect-[1.28/1] overflow-hidden">
                     <Image

@@ -3,10 +3,12 @@
 //=======================================================
 
 import React from 'react'
+import type { FC } from 'react'
 
 import { Pricing } from '@/app/(dashboard)/componenets/sections/pricing'
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
-const Page = () => {
+
+const Page: FC = () => {
   return (
     <CreamContainer>
       <Pricing className="text-center lg:pt-24 lg:pb-22" />

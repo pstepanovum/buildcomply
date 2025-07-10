@@ -4,7 +4,8 @@
 
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useMemo } from 'react'
+import type { FC } from 'react'
 
 import { User, onAuthStateChanged, signOut } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
@@ -30,13 +31,17 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+interface AuthProviderProps {
+  children: React.ReactNode
+}
+
+export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null)
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+  useEffect((): (() => void) => {
+    const unsubscribe = onAuthStateChanged(auth, async (user): Promise<void> => {
       setUser(user)
 
       if (user) {
@@ -45,8 +50,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           if (userDoc.exists()) {
             setUserProfile(userDoc.data() as UserProfile)
           }
-        } catch (error) {
-          // Handle error silently
+        } catch (err) {
+          console.error('Error fetching user profile:', err)
         }
       } else {
         setUserProfile(null)
@@ -58,20 +63,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe
   }, [])
 
-  const logout = async () => {
+  const logout = async (): Promise<void> => {
     try {
       await signOut(auth)
       setUser(null)
       setUserProfile(null)
-    } catch (error) {
-      // Handle error silently
+    } catch (err) {
+      console.error('Error during logout:', err)
     }
   }
 
-  return <AuthContext.Provider value={{ user, userProfile, loading, logout }}>{children}</AuthContext.Provider>
+  const contextValue = useMemo(
+    () => ({
+      user,
+      userProfile,
+      loading,
+      logout,
+    }),
+    [user, userProfile, loading],
+  )
+
+  return <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
 }
 
-export function useAuth() {
+export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext)
   if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider')

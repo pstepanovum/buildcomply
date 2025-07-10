@@ -2,13 +2,15 @@
 // FILE: (landing)/(main)/about/page.tsx
 //=======================================================
 
+import type { FC } from 'react'
+
 import { DashedLine } from '@/app/(landing)/components/dashed-line'
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 import About from '@/app/(landing)/components/sections/about'
 import { AboutHero } from '@/app/(landing)/components/sections/about-hero'
 import { Team } from '@/app/(landing)/components/sections/team'
 
-export default function AboutPage() {
+const AboutPage: FC = () => {
   return (
     <CreamContainer>
       <div className="py-28 lg:py-32 lg:pt-44">
@@ -23,3 +25,5 @@ export default function AboutPage() {
     </CreamContainer>
   )
 }
+
+export default AboutPage

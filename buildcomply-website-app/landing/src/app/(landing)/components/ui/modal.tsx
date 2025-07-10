@@ -17,30 +17,37 @@ interface ModalProps {
   className?: string
 }
 
-function Modal({ isOpen, onClose, children, closeOnOverlayClick = true, closeOnEscape = true, className }: ModalProps) {
+function Modal({
+  isOpen,
+  onClose,
+  children,
+  closeOnOverlayClick = true,
+  closeOnEscape = true,
+  className,
+}: ModalProps): React.ReactPortal | null {
   const [mounted, setMounted] = React.useState(false)
 
   // Mount check for SSR
-  React.useEffect(() => {
+  React.useEffect((): void => {
     setMounted(true)
   }, [])
 
   // Handle escape key
-  React.useEffect(() => {
+  React.useEffect((): (() => void) | undefined => {
     if (!closeOnEscape || !isOpen) return
 
-    const handleEscape = (e: KeyboardEvent) => {
+    const handleEscape = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') {
         onClose()
       }
     }
 
     document.addEventListener('keydown', handleEscape)
-    return () => document.removeEventListener('keydown', handleEscape)
+    return (): void => document.removeEventListener('keydown', handleEscape)
   }, [isOpen, onClose, closeOnEscape])
 
   // Prevent body scroll when modal is open
-  React.useEffect(() => {
+  React.useEffect((): (() => void) | undefined => {
     if (!isOpen) return
 
     // Get current scroll position
@@ -61,7 +68,7 @@ function Modal({ isOpen, onClose, children, closeOnOverlayClick = true, closeOnE
     body.style.width = '100%'
     body.style.overflow = 'hidden'
 
-    return () => {
+    return (): void => {
       // Restore original styles
       body.style.position = originalStyles.position
       body.style.top = originalStyles.top
@@ -76,7 +83,7 @@ function Modal({ isOpen, onClose, children, closeOnOverlayClick = true, closeOnE
   }, [isOpen])
 
   // Handle overlay click
-  const handleOverlayClick = (e: React.MouseEvent) => {
+  const handleOverlayClick = (e: React.MouseEvent): void => {
     if (closeOnOverlayClick && e.target === e.currentTarget) {
       onClose()
     }
@@ -121,7 +128,7 @@ interface ModalHeaderProps {
   className?: string
 }
 
-function ModalHeader({ children, onClose, showCloseButton = true, className }: ModalHeaderProps) {
+function ModalHeader({ children, onClose, showCloseButton = true, className }: ModalHeaderProps): React.JSX.Element {
   return (
     <div className={cn('flex items-center justify-between border-b px-6 py-4', className)}>
       <div className="flex-1">{children}</div>
@@ -143,7 +150,7 @@ interface ModalTitleProps {
   className?: string
 }
 
-function ModalTitle({ children, className }: ModalTitleProps) {
+function ModalTitle({ children, className }: ModalTitleProps): React.JSX.Element {
   return <h2 className={cn('text-lg font-semibold', className)}>{children}</h2>
 }
 
@@ -153,7 +160,7 @@ interface ModalBodyProps {
   className?: string
 }
 
-function ModalBody({ children, className }: ModalBodyProps) {
+function ModalBody({ children, className }: ModalBodyProps): React.JSX.Element {
   return <div className={cn('p-6', className)}>{children}</div>
 }
 
@@ -163,7 +170,7 @@ interface ModalFooterProps {
   className?: string
 }
 
-function ModalFooter({ children, className }: ModalFooterProps) {
+function ModalFooter({ children, className }: ModalFooterProps): React.JSX.Element {
   return (
     <div className={cn('bg-muted/30 flex items-center justify-end gap-2 border-t px-6 py-4', className)}>
       {children}

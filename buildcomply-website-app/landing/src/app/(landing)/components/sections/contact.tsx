@@ -5,18 +5,24 @@
 'use client'
 
 import React, { useState } from 'react'
+import type { FC } from 'react'
+
 import Link from 'next/link'
-import { Facebook, Linkedin, Twitter } from 'lucide-react'
+
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
-import { db } from '@/lib/firebase'
+import { Facebook, Linkedin, Twitter } from 'lucide-react'
+
 import { DashedLine } from '../dashed-line'
+
 import { Button } from '@/app/(landing)/components/ui/button'
 import { Input } from '@/app/(landing)/components/ui/input'
 import { Label } from '@/app/(landing)/components/ui/label'
 import { Textarea } from '@/app/(landing)/components/ui/textarea'
+import { db } from '@/lib/firebase'
 
 const contactInfo = [
   {
+    id: 'corporate-office',
     title: 'Corporate office',
     content: (
       <p className="text-muted-foreground mt-3">
@@ -27,6 +33,7 @@ const contactInfo = [
     ),
   },
   {
+    id: 'email-us',
     title: 'Email us',
     content: (
       <div className="mt-3">
@@ -46,6 +53,7 @@ const contactInfo = [
     ),
   },
   {
+    id: 'follow-us',
     title: 'Follow us',
     content: (
       <div className="mt-3 flex gap-6 lg:gap-10">
@@ -71,7 +79,7 @@ interface ContactFormData {
   message: string
 }
 
-export default function Contact() {
+const Contact: FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: '',
     workEmail: '',
@@ -82,7 +90,7 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
     const { name, value } = e.target
     setFormData((prev) => ({
       ...prev,
@@ -90,7 +98,7 @@ export default function Contact() {
     }))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitStatus('idle')
@@ -134,8 +142,8 @@ export default function Contact() {
         </p>
 
         <div className="mt-10 flex justify-between gap-8 max-sm:flex-col md:mt-14 lg:mt-20 lg:gap-12">
-          {contactInfo.map((info, index) => (
-            <div key={index}>
+          {contactInfo.map((info) => (
+            <div key={info.id}>
               <h2 className="font-medium">{info.title}</h2>
               {info.content}
             </div>
@@ -228,3 +236,5 @@ export default function Contact() {
     </section>
   )
 }
+
+export default Contact

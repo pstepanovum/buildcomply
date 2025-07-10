@@ -1,3 +1,5 @@
+import type { FC } from 'react'
+
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -5,9 +7,10 @@ import Marquee from 'react-fast-marquee'
 
 import { cn } from '@/lib/utils'
 
-const Logos = () => {
+const Logos: FC = () => {
   const topRowCompanies = [
     {
+      id: 'miami-dade-wasd',
       name: 'Miami-Dade WASD',
       logo: '/logos/mercury.svg',
       width: 143,
@@ -15,6 +18,7 @@ const Logos = () => {
       href: '#',
     },
     {
+      id: 'florida-power-light',
       name: 'Florida Power & Light',
       logo: '/logos/watershed.svg',
       width: 154,
@@ -22,6 +26,7 @@ const Logos = () => {
       href: '#',
     },
     {
+      id: 'coastal-engineering',
       name: 'Coastal Engineering',
       logo: '/logos/retool.svg',
       width: 113,
@@ -29,6 +34,7 @@ const Logos = () => {
       href: '#',
     },
     {
+      id: 'brickell-construction',
       name: 'Brickell Construction',
       logo: '/logos/descript.svg',
       width: 112,
@@ -39,6 +45,7 @@ const Logos = () => {
 
   const bottomRowCompanies = [
     {
+      id: 'metro-electric',
       name: 'Metro Electric Co.',
       logo: '/logos/perplexity.svg',
       width: 141,
@@ -46,6 +53,7 @@ const Logos = () => {
       href: '#',
     },
     {
+      id: 'sunshine-contractors',
       name: 'Sunshine Contractors',
       logo: '/logos/monzo.svg',
       width: 104,
@@ -53,6 +61,7 @@ const Logos = () => {
       href: '#',
     },
     {
+      id: 'south-florida-engineers',
       name: 'South Florida Engineers',
       logo: '/logos/ramp.svg',
       width: 105,
@@ -60,6 +69,7 @@ const Logos = () => {
       href: '#',
     },
     {
+      id: 'prime-development',
       name: 'Prime Development',
       logo: '/logos/raycast.svg',
       width: 128,
@@ -67,6 +77,7 @@ const Logos = () => {
       href: '#',
     },
     {
+      id: 'miami-building-dept',
       name: 'Miami Building Dept.',
       logo: '/logos/arc.svg',
       width: 90,
@@ -101,6 +112,7 @@ const Logos = () => {
 export default Logos
 
 type Company = {
+  id: string
   name: string
   logo: string
   width: number
@@ -113,14 +125,15 @@ type LogoRowProps = {
   gridClassName: string
   direction?: 'left' | 'right'
 }
-const LogoRow = ({ companies, gridClassName, direction }: LogoRowProps) => {
+
+const LogoRow: FC<LogoRowProps> = ({ companies, gridClassName, direction }) => {
   return (
     <>
       {/* Desktop static version */}
       <div className="hidden md:block">
         <div className={cn('grid items-center justify-items-center gap-x-20 lg:gap-x-28', gridClassName)}>
-          {companies.map((company, index) => (
-            <Link href={company.href} target="_blank" key={index}>
+          {companies.map((company) => (
+            <Link href={company.href} target="_blank" key={company.id}>
               <Image
                 src={company.logo}
                 alt={`${company.name} logo`}
@@ -136,11 +149,11 @@ const LogoRow = ({ companies, gridClassName, direction }: LogoRowProps) => {
       {/* Mobile marquee version */}
       <div className="md:hidden">
         <Marquee direction={direction} pauseOnHover>
-          {companies.map((company, index) => (
+          {companies.map((company) => (
             <Link
               href={company.href}
               target="_blank"
-              key={index}
+              key={company.id}
               className="mx-8 inline-block transition-opacity hover:opacity-70">
               <Image
                 src={company.logo}

@@ -5,11 +5,13 @@
 'use client'
 
 import { useState } from 'react'
+import type { FC } from 'react'
 
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
+import { FirebaseError } from 'firebase/app'
 import { createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
 import { doc, setDoc, getDoc } from 'firebase/firestore'
 import { FcGoogle } from 'react-icons/fc'
@@ -21,7 +23,7 @@ import { Input } from '@/app/(landing)/components/ui/input'
 import { SubscriptionTier } from '@/contexts/AuthContext'
 import { auth, db, googleProvider } from '@/lib/firebase'
 
-const Signup = () => {
+const Signup: FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -31,7 +33,7 @@ const Signup = () => {
   const [error, setError] = useState('')
   const router = useRouter()
 
-  const createUserProfile = async (uid: string, name: string, email: string) => {
+  const createUserProfile = async (uid: string, name: string, email: string): Promise<void> => {
     const userProfile = {
       uid,
       name,
@@ -41,10 +43,9 @@ const Signup = () => {
     }
 
     await setDoc(doc(db, 'users', uid), userProfile)
-    return userProfile
   }
 
-  const handleEmailSignup = async (e: React.FormEvent) => {
+  const handleEmailSignup = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     if (formData.password.length < 8) {
       setError('Password must be at least 8 characters long')
@@ -63,7 +64,8 @@ const Signup = () => {
       document.cookie = `auth-token=${userCredential.user.uid}; path=/; max-age=86400`
 
       router.push('/dashboard')
-    } catch (error: any) {
+    } catch (err) {
+      const error = err as FirebaseError
       if (error.code === 'auth/email-already-in-use') {
         setError('An account with this email already exists. Please sign in instead.')
       } else if (error.code === 'auth/weak-password') {
@@ -78,7 +80,7 @@ const Signup = () => {
     }
   }
 
-  const handleGoogleSignup = async () => {
+  const handleGoogleSignup = async (): Promise<void> => {
     setLoading(true)
     setError('')
 
@@ -101,7 +103,8 @@ const Signup = () => {
       document.cookie = `auth-token=${result.user.uid}; path=/; max-age=86400`
 
       router.push('/dashboard')
-    } catch (error: any) {
+    } catch (err) {
+      const error = err as FirebaseError
       if (error.code === 'auth/popup-closed-by-user') {
         setError('Sign-up was cancelled')
       } else if (error.code === 'auth/popup-blocked') {
@@ -116,7 +119,7 @@ const Signup = () => {
     }
   }
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,

@@ -3,13 +3,14 @@
 //========================================================
 
 import React from 'react'
+import type { FC } from 'react'
 
 import { DashedLine } from '@/app/(landing)/components/dashed-line'
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 import { FAQ } from '@/app/(landing)/components/sections/faq'
 import { Testimonials } from '@/app/(landing)/components/sections/testimonials'
 
-const Page = () => {
+const Page: FC = () => {
   return (
     <CreamContainer>
       <FAQ className="py-28 text-center lg:pt-44 lg:pb-32" className2="max-w-xl lg:grid-cols-1" headerTag="h1" />

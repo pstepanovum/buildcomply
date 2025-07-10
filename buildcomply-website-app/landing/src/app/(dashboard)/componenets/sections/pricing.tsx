@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { FC } from 'react'
 
 import { useRouter } from 'next/navigation'
 
@@ -55,11 +56,15 @@ const plans = [
   },
 ]
 
-export const Pricing = ({ className }: { className?: string }) => {
+interface PricingProps {
+  className?: string
+}
+
+export const Pricing: FC<PricingProps> = ({ className }) => {
   const [isAnnual, setIsAnnual] = useState(true)
   const router = useRouter()
 
-  const handleGetStarted = (planName: string) => {
+  const handleGetStarted = (planName: string): void => {
     if (planName === 'Enterprise') {
       // For enterprise, could navigate to contact page or open contact modal
       router.push('/contact')
@@ -70,7 +75,7 @@ export const Pricing = ({ className }: { className?: string }) => {
     }
   }
 
-  const handleClose = () => {
+  const handleClose = (): void => {
     router.push('/dashboard')
   }
 
@@ -126,7 +131,7 @@ export const Pricing = ({ className }: { className?: string }) => {
 
                 {plan.name !== 'Enterprise' ? (
                   <div className="flex items-center gap-2">
-                    <Switch checked={isAnnual} onCheckedChange={() => setIsAnnual(!isAnnual)} />
+                    <Switch checked={isAnnual} onCheckedChange={(): void => setIsAnnual(!isAnnual)} />
                     <span className="text-sm font-medium">Annual billing</span>
                   </div>
                 ) : (
@@ -145,7 +150,7 @@ export const Pricing = ({ className }: { className?: string }) => {
                 <Button
                   className="w-full"
                   variant={plan.name === 'Professional' ? 'default' : 'outline'}
-                  onClick={() => handleGetStarted(plan.name)}>
+                  onClick={(): void => handleGetStarted(plan.name)}>
                   {plan.name === 'Enterprise' ? 'Contact Sales' : 'Upgrade to ' + plan.name}
                 </Button>
               </CardContent>

@@ -5,6 +5,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import type { FC } from 'react'
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -25,7 +26,7 @@ const NAVIGATION_ITEMS = [
   { label: 'History', href: '/dashboard/history', icon: Clock },
 ]
 
-const DashboardNavbar = () => {
+const DashboardNavbar: FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false)
@@ -39,7 +40,7 @@ const DashboardNavbar = () => {
   const userMenuButtonRef = useRef<HTMLButtonElement>(null)
 
   // Get user initials
-  const getUserInitials = (name: string) => {
+  const getUserInitials = (name: string): string => {
     return name
       .split(' ')
       .map((word) => word.charAt(0))
@@ -48,7 +49,7 @@ const DashboardNavbar = () => {
       .slice(0, 2)
   }
 
-  const handleLogout = async () => {
+  const handleLogout = async (): Promise<void> => {
     try {
       await logout()
       // Clear auth cookie
@@ -60,8 +61,8 @@ const DashboardNavbar = () => {
   }
 
   // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+  useEffect((): (() => void) => {
+    const handleClickOutside = (event: MouseEvent): void => {
       if (
         userMenuRef.current &&
         !userMenuRef.current.contains(event.target as Node) &&
@@ -73,21 +74,21 @@ const DashboardNavbar = () => {
     }
 
     document.addEventListener('mousedown', handleClickOutside)
-    return () => {
+    return (): void => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
   }, [])
 
   // Close dropdown on escape key
-  useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
+  useEffect((): (() => void) => {
+    const handleEscape = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
         setIsUserMenuOpen(false)
       }
     }
 
     document.addEventListener('keydown', handleEscape)
-    return () => {
+    return (): void => {
       document.removeEventListener('keydown', handleEscape)
     }
   }, [])
@@ -96,17 +97,17 @@ const DashboardNavbar = () => {
     {
       label: 'Profile',
       icon: User,
-      onClick: () => setIsProfileModalOpen(true),
+      onClick: (): void => setIsProfileModalOpen(true),
     },
     {
       label: 'Subscription',
       icon: CreditCard,
-      onClick: () => router.push('/upgrade'),
+      onClick: (): void => router.push('/upgrade'),
     },
     {
       label: 'Settings',
       icon: Settings,
-      onClick: () => setIsSettingsModalOpen(true),
+      onClick: (): void => setIsSettingsModalOpen(true),
     },
     {
       label: 'Logout',
@@ -121,7 +122,7 @@ const DashboardNavbar = () => {
       <div className="flex items-center justify-between px-6 py-3">
         {/* Logo */}
         <Link href="/dashboard" className="flex shrink-0 items-center gap-2">
-          <Image src="/logo.svg" alt="BuildComply" width={120} height={18} className="dark:invert" />
+          <Image src="/logo.png" alt="BuildComply" width={120} height={18} className="dark:invert" />
         </Link>
 
         {/* Navigation Links */}
@@ -155,7 +156,7 @@ const DashboardNavbar = () => {
               ref={userMenuButtonRef}
               variant="outline"
               className="flex h-9 items-center gap-2 rounded-lg px-3"
-              onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+              onClick={(): void => setIsUserMenuOpen(!isUserMenuOpen)}
               aria-expanded={isUserMenuOpen}
               aria-haspopup="menu">
               <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-full text-xs font-semibold">
@@ -187,7 +188,7 @@ const DashboardNavbar = () => {
                       {isLast && <div className="my-1 border-t" />}
                       <button
                         role="menuitem"
-                        onClick={() => {
+                        onClick={(): void => {
                           item.onClick()
                           setIsUserMenuOpen(false)
                         }}
@@ -212,7 +213,7 @@ const DashboardNavbar = () => {
             variant="outline"
             size="icon"
             className="size-9 rounded-lg md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            onClick={(): void => setIsMenuOpen(!isMenuOpen)}>
             <div className="relative h-[18px] w-[18px]">
               <span
                 className={`absolute block h-0.5 w-full rounded-full bg-current transition duration-500 ease-in-out ${isMenuOpen ? 'top-[8px] rotate-45' : 'top-[4px]'}`}></span>
@@ -244,7 +245,7 @@ const DashboardNavbar = () => {
                   'flex items-center gap-3 py-4 text-base font-medium transition-colors first:pt-0 last:pb-0',
                   isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
-                onClick={() => setIsMenuOpen(false)}>
+                onClick={(): void => setIsMenuOpen(false)}>
                 <Icon className="size-5" />
                 {item.label}
               </Link>
@@ -259,7 +260,7 @@ const DashboardNavbar = () => {
               return (
                 <button
                   key={item.label}
-                  onClick={() => {
+                  onClick={(): void => {
                     item.onClick()
                     setIsMenuOpen(false)
                   }}
@@ -277,10 +278,10 @@ const DashboardNavbar = () => {
       </div>
 
       {/* Profile Modal */}
-      <ProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} />
+      <ProfileModal isOpen={isProfileModalOpen} onClose={(): void => setIsProfileModalOpen(false)} />
 
       {/* Settings Modal */}
-      <SettingsModal isOpen={isSettingsModalOpen} onClose={() => setIsSettingsModalOpen(false)} />
+      <SettingsModal isOpen={isSettingsModalOpen} onClose={(): void => setIsSettingsModalOpen(false)} />
     </header>
   )
 }

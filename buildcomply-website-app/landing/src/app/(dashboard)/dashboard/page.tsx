@@ -5,8 +5,9 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import type { FC } from 'react'
 
-import { Upload, FileText, CheckCircle2, AlertCircle, Clock, Download, Eye, MapPin, ChevronDown } from 'lucide-react'
+import { Upload, FileText, CheckCircle2, AlertCircle, Download, Eye, MapPin, ChevronDown } from 'lucide-react'
 
 import CreamContainer from '@/app/(dashboard)/componenets/layout/cream-container'
 import { DashboardFAQ } from '@/app/(dashboard)/componenets/sections/faq'
@@ -28,6 +29,7 @@ type AnalysisResult = {
   summary: string
   rejectionRisk: 'low' | 'medium' | 'high'
   details: Array<{
+    id: string
     type: 'error' | 'warning'
     message: string
     location: string
@@ -35,7 +37,7 @@ type AnalysisResult = {
   }>
 }
 
-export default function DashboardPage() {
+const DashboardPage: FC = () => {
   const { userProfile } = useAuth()
   const [file, setFile] = useState<File | null>(null)
   const [permitType, setPermitType] = useState<string>('')
@@ -50,7 +52,7 @@ export default function DashboardPage() {
   const permitMenuRef = useRef<HTMLDivElement>(null)
   const permitMenuButtonRef = useRef<HTMLButtonElement>(null)
 
-  const handleFileSelect = (selectedFile: File) => {
+  const handleFileSelect = (selectedFile: File): void => {
     const allowedTypes = ['application/pdf', 'application/vnd.autocad.dwg', 'image/vnd.dwg']
     if (allowedTypes.includes(selectedFile.type) || selectedFile.name.toLowerCase().endsWith('.dwg')) {
       setFile(selectedFile)
@@ -61,7 +63,7 @@ export default function DashboardPage() {
     }
   }
 
-  const handleDrop = (e: React.DragEvent) => {
+  const handleDrop = (e: React.DragEvent): void => {
     e.preventDefault()
     setIsDragging(false)
     const droppedFile = e.dataTransfer.files[0]
@@ -70,7 +72,7 @@ export default function DashboardPage() {
     }
   }
 
-  const handleAnalyze = async () => {
+  const handleAnalyze = async (): Promise<void> => {
     if (!file || !permitType) {
       setError('Please select a file and permit type')
       return
@@ -82,7 +84,7 @@ export default function DashboardPage() {
 
     try {
       // Progress simulation for frontend only
-      const progressInterval = setInterval(() => {
+      const progressInterval = setInterval((): void => {
         setProgress((prev) => Math.min(prev + Math.random() * 15, 90))
       }, 500)
 
@@ -105,18 +107,21 @@ export default function DashboardPage() {
         rejectionRisk: 'medium',
         details: [
           {
+            id: 'error-1',
             type: 'error',
             message: 'Water line diameter does not meet minimum requirements for this connection type',
             location: 'Drawing Sheet 1, Detail A',
             code: 'WASD-101',
           },
           {
+            id: 'error-2',
             type: 'error',
             message: 'Sewage connection slope exceeds maximum allowable grade',
             location: 'Drawing Sheet 2, Section B',
             code: 'WASD-205',
           },
           {
+            id: 'warning-1',
             type: 'warning',
             message: 'Consider adding additional cleanout access for maintenance',
             location: 'Drawing Sheet 1, Detail C',
@@ -126,14 +131,15 @@ export default function DashboardPage() {
 
       setProgress(100)
       setAnalysisResult(mockResult)
-    } catch (error) {
+    } catch (err) {
+      console.error('Analysis failed:', err)
       setError('Analysis failed. Please try again.')
     } finally {
       setIsAnalyzing(false)
     }
   }
 
-  const resetAnalysis = () => {
+  const resetAnalysis = (): void => {
     setFile(null)
     setPermitType('')
     setAnalysisResult(null)
@@ -143,8 +149,8 @@ export default function DashboardPage() {
   }
 
   // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+  useEffect((): (() => void) => {
+    const handleClickOutside = (event: MouseEvent): void => {
       if (
         permitMenuRef.current &&
         !permitMenuRef.current.contains(event.target as Node) &&
@@ -156,27 +162,27 @@ export default function DashboardPage() {
     }
 
     document.addEventListener('mousedown', handleClickOutside)
-    return () => {
+    return (): void => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
   }, [])
 
   // Close dropdown on escape key
-  useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
+  useEffect((): (() => void) => {
+    const handleEscape = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
         setIsPermitMenuOpen(false)
       }
     }
 
     document.addEventListener('keydown', handleEscape)
-    return () => {
+    return (): void => {
       document.removeEventListener('keydown', handleEscape)
     }
   }, [])
 
   // Get compliance status display
-  const getComplianceDisplay = (compliance: string) => {
+  const getComplianceDisplay = (compliance: string): { text: string; color: string } => {
     switch (compliance) {
       case 'passed':
         return { text: 'APPROVED', color: 'green' }
@@ -189,7 +195,7 @@ export default function DashboardPage() {
     }
   }
 
-  const getRejectionRiskDisplay = (risk: string) => {
+  const getRejectionRiskDisplay = (risk: string): { text: string; color: string } => {
     switch (risk) {
       case 'low':
         return { text: 'LOW RISK', color: 'green' }
@@ -202,7 +208,7 @@ export default function DashboardPage() {
     }
   }
 
-  const getPermitTypes = () => {
+  const getPermitTypes = (): Array<{ value: string; label: string }> => {
     // For now, only water and sewage
     return [
       { value: 'water-connection', label: 'Water Connection' },
@@ -211,7 +217,7 @@ export default function DashboardPage() {
     ]
   }
 
-  const getSelectedPermitLabel = () => {
+  const getSelectedPermitLabel = (): string => {
     const selected = getPermitTypes().find((type) => type.value === permitType)
     return selected ? selected.label : 'Select permit type for validation'
   }
@@ -263,13 +269,15 @@ export default function DashboardPage() {
                 <div className="space-y-6">
                   {/* Permit Type Selection - Custom Dropdown */}
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Permit Type</label>
+                    <label htmlFor="permit-type-select" className="text-sm font-medium">
+                      Permit Type
+                    </label>
                     <div className="relative">
                       <Button
                         ref={permitMenuButtonRef}
                         variant="outline"
                         className="h-10 w-full justify-between px-3 text-left font-normal"
-                        onClick={() => setIsPermitMenuOpen(!isPermitMenuOpen)}
+                        onClick={(): void => setIsPermitMenuOpen(!isPermitMenuOpen)}
                         aria-expanded={isPermitMenuOpen}
                         aria-haspopup="menu">
                         <span className={cn(permitType ? 'text-foreground' : 'text-muted-foreground')}>
@@ -298,7 +306,7 @@ export default function DashboardPage() {
                             <button
                               key={type.value}
                               role="menuitem"
-                              onClick={() => {
+                              onClick={(): void => {
                                 setPermitType(type.value)
                                 setIsPermitMenuOpen(false)
                               }}
@@ -326,9 +334,9 @@ export default function DashboardPage() {
                           : 'border-muted-foreground/25 hover:border-muted-foreground/50',
                       )}
                       onDrop={handleDrop}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDragEnter={() => setIsDragging(true)}
-                      onDragLeave={() => setIsDragging(false)}>
+                      onDragOver={(e): void => e.preventDefault()}
+                      onDragEnter={(): void => setIsDragging(true)}
+                      onDragLeave={(): void => setIsDragging(false)}>
                       <div className="flex flex-col items-center gap-4">
                         <div className="bg-muted rounded-full p-4">
                           <FileText className="text-muted-foreground size-8" />
@@ -342,7 +350,7 @@ export default function DashboardPage() {
                                 type="file"
                                 accept=".pdf,.dwg"
                                 className="hidden"
-                                onChange={(e) => {
+                                onChange={(e): void => {
                                   const selectedFile = e.target.files?.[0]
                                   if (selectedFile) handleFileSelect(selectedFile)
                                 }}
@@ -505,8 +513,8 @@ export default function DashboardPage() {
                   </CardHeader>
                   <CardContent className="px-8 pb-8">
                     <div className="space-y-4">
-                      {analysisResult.details.map((detail, index) => (
-                        <div key={index} className="border-border flex gap-3 rounded-lg border p-4">
+                      {analysisResult.details.map((detail) => (
+                        <div key={detail.id} className="border-border flex gap-3 rounded-lg border p-4">
                           {detail.type === 'error' ? (
                             <AlertCircle className="mt-0.5 size-5 shrink-0 text-red-600" />
                           ) : (
@@ -542,3 +550,5 @@ export default function DashboardPage() {
     </>
   )
 }
+
+export default DashboardPage

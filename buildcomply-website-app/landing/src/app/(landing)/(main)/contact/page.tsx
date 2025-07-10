@@ -3,11 +3,12 @@
 //=======================================================
 
 import React from 'react'
+import type { FC } from 'react'
 
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 import Contact from '@/app/(landing)/components/sections/contact'
 
-const Page = () => {
+const Page: FC = () => {
   return (
     <CreamContainer>
       <Contact />

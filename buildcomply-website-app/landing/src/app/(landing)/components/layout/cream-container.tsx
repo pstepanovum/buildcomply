@@ -3,6 +3,7 @@
 //===========================================================
 
 import React from 'react'
+import type { FC } from 'react'
 
 import { cn } from '@/lib/utils'
 
@@ -12,7 +13,7 @@ type CreamContainerProps = {
   className?: string
 }
 
-const CreamContainer = ({ children, variant = 'top', className }: CreamContainerProps) => {
+const CreamContainer: FC<CreamContainerProps> = ({ children, variant = 'top', className }) => {
   return (
     <div
       className={cn(

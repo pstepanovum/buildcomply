@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { FC } from 'react'
 
 import { useRouter } from 'next/navigation'
 
@@ -13,53 +14,60 @@ import { cn } from '@/lib/utils'
 
 const plans = [
   {
+    id: 'starter',
     name: 'Starter',
     monthlyPrice: '$199',
     yearlyPrice: '$159',
     description: 'For small contractors and engineers',
     features: [
-      'Up to 25 permit reviews per month',
-      'POC permit validation',
-      'Basic compliance reports',
-      'DWG and PDF plan support',
-      'Email support',
+      { id: 'starter-reviews', text: 'Up to 25 permit reviews per month' },
+      { id: 'starter-poc', text: 'POC permit validation' },
+      { id: 'starter-reports', text: 'Basic compliance reports' },
+      { id: 'starter-files', text: 'DWG and PDF plan support' },
+      { id: 'starter-support', text: 'Email support' },
     ],
   },
   {
+    id: 'professional',
     name: 'Professional',
     monthlyPrice: '$399',
     yearlyPrice: '$319',
     features: [
-      'All Starter features and...',
-      'Unlimited permit reviews',
-      'Multi-plan type support (POC, electrical, etc.)',
-      'GIS integration and geolocation validation',
-      'Advanced compliance analytics',
-      'WASD and NEC standards library',
-      'Priority support',
+      { id: 'pro-starter', text: 'All Starter features and...' },
+      { id: 'pro-unlimited', text: 'Unlimited permit reviews' },
+      { id: 'pro-multiplan', text: 'Multi-plan type support (POC, electrical, etc.)' },
+      { id: 'pro-gis', text: 'GIS integration and geolocation validation' },
+      { id: 'pro-analytics', text: 'Advanced compliance analytics' },
+      { id: 'pro-standards', text: 'WASD and NEC standards library' },
+      { id: 'pro-support', text: 'Priority support' },
     ],
   },
   {
+    id: 'enterprise',
     name: 'Enterprise',
     monthlyPrice: 'Custom',
     yearlyPrice: 'Custom',
     features: [
-      'All Professional features and...',
-      'Custom jurisdiction integration',
-      'White-label deployment',
-      'API access for integrations',
-      'Historical case learning',
-      'Dedicated solution architect',
-      'SLA guarantees',
+      { id: 'ent-pro', text: 'All Professional features and...' },
+      { id: 'ent-jurisdiction', text: 'Custom jurisdiction integration' },
+      { id: 'ent-whitelabel', text: 'White-label deployment' },
+      { id: 'ent-api', text: 'API access for integrations' },
+      { id: 'ent-learning', text: 'Historical case learning' },
+      { id: 'ent-architect', text: 'Dedicated solution architect' },
+      { id: 'ent-sla', text: 'SLA guarantees' },
     ],
   },
 ]
 
-export const Pricing = ({ className }: { className?: string }) => {
+interface PricingProps {
+  className?: string
+}
+
+export const Pricing: FC<PricingProps> = ({ className }) => {
   const [isAnnual, setIsAnnual] = useState(true)
   const router = useRouter()
 
-  const handleGetStarted = (planName: string) => {
+  const handleGetStarted = (planName: string): void => {
     if (planName === 'Enterprise') {
       // For enterprise, could navigate to contact page or open contact modal
       router.push('/contact')
@@ -83,7 +91,7 @@ export const Pricing = ({ className }: { className?: string }) => {
         <div className="mt-8 grid items-start gap-5 text-start md:mt-12 md:grid-cols-3 lg:mt-20">
           {plans.map((plan) => (
             <Card
-              key={plan.name}
+              key={plan.id}
               className={`${plan.name === 'Professional' ? 'outline-primary origin-top outline-4' : ''}`}>
               <CardContent className="flex flex-col gap-7 px-6 py-5">
                 <div className="space-y-2">
@@ -103,7 +111,7 @@ export const Pricing = ({ className }: { className?: string }) => {
 
                 {plan.name !== 'Enterprise' ? (
                   <div className="flex items-center gap-2">
-                    <Switch checked={isAnnual} onCheckedChange={() => setIsAnnual(!isAnnual)} />
+                    <Switch checked={isAnnual} onCheckedChange={(): void => setIsAnnual(!isAnnual)} />
                     <span className="text-sm font-medium">Billed annually</span>
                   </div>
                 ) : (
@@ -112,9 +120,9 @@ export const Pricing = ({ className }: { className?: string }) => {
 
                 <div className="space-y-3">
                   {plan.features.map((feature) => (
-                    <div key={feature} className="text-muted-foreground flex items-center gap-1.5">
+                    <div key={feature.id} className="text-muted-foreground flex items-center gap-1.5">
                       <Check className="size-5 shrink-0" />
-                      <span className="text-sm">{feature}</span>
+                      <span className="text-sm">{feature.text}</span>
                     </div>
                   ))}
                 </div>
@@ -122,7 +130,7 @@ export const Pricing = ({ className }: { className?: string }) => {
                 <Button
                   className="w-fit"
                   variant={plan.name === 'Professional' ? 'default' : 'outline'}
-                  onClick={() => handleGetStarted(plan.name)}>
+                  onClick={(): void => handleGetStarted(plan.name)}>
                   {plan.name === 'Enterprise' ? 'Contact Sales' : 'Get started'}
                 </Button>
               </CardContent>

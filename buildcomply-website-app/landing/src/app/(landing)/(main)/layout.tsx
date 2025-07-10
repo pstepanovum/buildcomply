@@ -2,6 +2,8 @@
 // FILE: (landing)/(main)/layout.tsx
 //===========================================================
 
+import type { FC } from 'react'
+
 import { DM_Mono, Inter } from 'next/font/google'
 import localFont from 'next/font/local'
 
@@ -67,6 +69,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://buildcomply.com' : 'http://localhost:3000'),
   title: {
     default: 'BuildComply - Permit Intelligence Platform',
     template: '%s | BuildComply',
@@ -127,11 +130,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+interface RootLayoutProps {
   children: React.ReactNode
-}>) {
+}
+
+const RootLayout: FC<RootLayoutProps> = ({ children }): React.ReactElement => {
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
@@ -149,3 +152,5 @@ export default function RootLayout({
     </html>
   )
 }
+
+export default RootLayout

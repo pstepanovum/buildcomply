@@ -4,12 +4,14 @@
 
 'use client'
 
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
+import type { FC } from 'react'
 
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 
+import { FirebaseError } from 'firebase/app'
 import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
 import { doc, getDoc } from 'firebase/firestore'
 import { FcGoogle } from 'react-icons/fc'
@@ -21,7 +23,7 @@ import { Checkbox } from '@/app/(landing)/components/ui/checkbox'
 import { Input } from '@/app/(landing)/components/ui/input'
 import { auth, db, googleProvider } from '@/lib/firebase'
 
-const Login = () => {
+const LoginForm: FC = (): React.ReactElement => {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -33,7 +35,7 @@ const Login = () => {
   const searchParams = useSearchParams()
   const redirectTo = searchParams.get('redirect') || '/dashboard'
 
-  const handleEmailLogin = async (e: React.FormEvent) => {
+  const handleEmailLogin = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     setLoading(true)
     setError('')
@@ -55,7 +57,8 @@ const Login = () => {
       document.cookie = `auth-token=${userCredential.user.uid}; path=/; max-age=${maxAge}`
 
       router.push(redirectTo)
-    } catch (error: any) {
+    } catch (err) {
+      const error = err as FirebaseError
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
         setError('Invalid email or password')
       } else {
@@ -66,7 +69,7 @@ const Login = () => {
     }
   }
 
-  const handleGoogleLogin = async () => {
+  const handleGoogleLogin = async (): Promise<void> => {
     setLoading(true)
     setError('')
 
@@ -86,7 +89,8 @@ const Login = () => {
       document.cookie = `auth-token=${result.user.uid}; path=/; max-age=86400`
 
       router.push(redirectTo)
-    } catch (error: any) {
+    } catch (err) {
+      const error = err as FirebaseError
       if (error.code === 'auth/popup-closed-by-user') {
         setError('Sign-in was cancelled')
       } else if (error.code === 'auth/popup-blocked') {
@@ -99,14 +103,14 @@ const Login = () => {
     }
   }
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     setFormData((prev) => ({
       ...prev,
       [e.target.name]: e.target.value,
     }))
   }
 
-  const handleCheckboxChange = (checked: boolean) => {
+  const handleCheckboxChange = (checked: boolean): void => {
     setFormData((prev) => ({
       ...prev,
       rememberMe: checked,
@@ -192,6 +196,32 @@ const Login = () => {
         </div>
       </section>
     </CreamContainer>
+  )
+}
+
+const Login: FC = (): React.ReactElement => {
+  return (
+    <Suspense
+      fallback={
+        <CreamContainer>
+          <section className="py-28 lg:pt-44 lg:pb-32">
+            <div className="container">
+              <div className="flex flex-col gap-4">
+                <Card className="mx-auto w-full max-w-sm">
+                  <CardContent className="flex items-center justify-center py-16">
+                    <div className="flex flex-col items-center space-y-4">
+                      <div className="border-primary h-8 w-8 animate-spin rounded-full border-2 border-t-transparent"></div>
+                      <p className="text-muted-foreground">Loading...</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+        </CreamContainer>
+      }>
+      <LoginForm />
+    </Suspense>
   )
 }
 
