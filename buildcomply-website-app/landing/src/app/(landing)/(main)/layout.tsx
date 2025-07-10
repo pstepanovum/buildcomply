@@ -69,7 +69,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://buildcomply.com' : 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://buildcomply.net' : 'http://localhost:3000'),
   title: {
     default: 'BuildComply - Permit Intelligence Platform',
     template: '%s | BuildComply',
@@ -107,13 +107,15 @@ export const metadata: Metadata = {
     shortcut: [{ url: '/favicon/favicon.ico' }],
   },
   openGraph: {
+    url: 'https://buildcomply.net/',
+    type: 'website',
     title: 'BuildComply - Permit Intelligence Platform',
     description:
       'AI-powered permit validation for POC, electrical, and all permit types. Reduce rejection rates by 80-90% with intelligent pre-review and GIS integration.',
     siteName: 'BuildComply',
     images: [
       {
-        url: '/og-image.jpg',
+        url: 'https://opengraph.b-cdn.net/production/images/d1e20ff4-57aa-4f8c-be56-d342db45d98d.jpg?token=BWeQbj7h5J_CML8Lyna60WRL_thn4reIqBdnKq8Tmqs&height=630&width=1200&expires=33288110803',
         width: 1200,
         height: 630,
         alt: 'BuildComply - Permit Intelligence Platform',
@@ -125,7 +127,9 @@ export const metadata: Metadata = {
     title: 'BuildComply - Permit Intelligence Platform',
     description:
       'AI-powered permit validation for POC, electrical, and all permit types. Reduce rejection rates by 80-90% with intelligent pre-review and GIS integration.',
-    images: ['/og-image.jpg'],
+    images: [
+      'https://opengraph.b-cdn.net/production/images/d1e20ff4-57aa-4f8c-be56-d342db45d98d.jpg?token=BWeQbj7h5J_CML8Lyna60WRL_thn4reIqBdnKq8Tmqs&height=630&width=1200&expires=33288110803',
+    ],
     creator: '@buildcomply',
   },
 }
