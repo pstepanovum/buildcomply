@@ -109,6 +109,7 @@ export const metadata: Metadata = {
   openGraph: {
     url: 'https://buildcomply.net/',
     type: 'website',
+    locale: 'en', // Added to match provided og:locale tag
     title: 'BuildComply - Permit Intelligence Platform',
     description:
       'AI-powered permit validation for POC, electrical, and all permit types. Reduce rejection rates by 80-90% with intelligent pre-review and GIS integration.',
@@ -142,12 +143,12 @@ const RootLayout: FC<RootLayoutProps> = ({ children }): React.ReactElement => {
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={`min-h-screen ${dmSans.variable} ${dmMono.variable} ${inter.variable} antialiased`}>
+      <body className={`minimalist ${dmSans.variable} ${dmMono.variable} ${inter.variable} antialiased`}>
         <AuthProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
             <div className="flex min-h-screen flex-col">
               <Navbar />
-              <main className="flex-1">{children}</main>
+              <main className="flex-p-1">{children}</main>
               <Footer />
             </div>
           </ThemeProvider>
