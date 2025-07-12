@@ -1,10 +1,10 @@
-//=========================================================
+// ==============================================================
 // FILE: (landing)/(main)/(auth)/signup/page.tsx
-//=========================================================
+// ==============================================================
 
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { FC } from 'react'
 
 import Image from 'next/image'
@@ -31,15 +31,22 @@ const Signup: FC = () => {
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [hasValidCode, setHasValidCode] = useState(false)
   const router = useRouter()
+
+  useEffect(() => {
+    // Allow normal signup - no access code check here
+    setHasValidCode(true)
+  }, [])
 
   const createUserProfile = async (uid: string, name: string, email: string): Promise<void> => {
     const userProfile = {
       uid,
       name,
       email,
-      subscriptionTier: 'free' as SubscriptionTier, // Changed from 'starter' to 'free'
+      subscriptionTier: 'free' as SubscriptionTier,
       createdAt: new Date().toISOString(),
+      isVerified: false, // User needs to verify access code
     }
 
     await setDoc(doc(db, 'users', uid), userProfile)
@@ -63,7 +70,8 @@ const Signup: FC = () => {
       // Set auth cookie for middleware
       document.cookie = `auth-token=${userCredential.user.uid}; path=/; max-age=86400`
 
-      router.push('/dashboard')
+      // Redirect to verify access instead of dashboard
+      router.push('/verify-access')
     } catch (err) {
       const error = err as FirebaseError
       if (error.code === 'auth/email-already-in-use') {
@@ -102,7 +110,8 @@ const Signup: FC = () => {
       // Set auth cookie for middleware
       document.cookie = `auth-token=${result.user.uid}; path=/; max-age=86400`
 
-      router.push('/dashboard')
+      // Redirect to verify access instead of dashboard
+      router.push('/verify-access')
     } catch (err) {
       const error = err as FirebaseError
       if (error.code === 'auth/popup-closed-by-user') {
@@ -126,6 +135,28 @@ const Signup: FC = () => {
     }))
   }
 
+  // Show loading while checking access code
+  if (!hasValidCode) {
+    return (
+      <CreamContainer>
+        <section className="py-28 lg:pt-44 lg:pb-32">
+          <div className="container">
+            <div className="flex flex-col gap-4">
+              <Card className="mx-auto w-full max-w-sm">
+                <CardContent className="flex items-center justify-center py-16">
+                  <div className="flex flex-col items-center space-y-4">
+                    <div className="border-primary h-8 w-8 animate-spin rounded-full border-2 border-t-transparent"></div>
+                    <p className="text-muted-foreground">Verifying access...</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+      </CreamContainer>
+    )
+  }
+
   return (
     <CreamContainer>
       <section className="py-28 lg:pt-44 lg:pb-32">
@@ -136,8 +167,8 @@ const Signup: FC = () => {
                 <div className="mb-7 flex items-center justify-center">
                   <Image src="/icon.svg" alt="BuildComply icon" width={48} height={48} className="dark:invert" />
                 </div>
-                <p className="mb-2 text-2xl font-bold">Start your free trial</p>
-                <p className="text-muted-foreground">Sign up in less than 2 minutes.</p>
+                <p className="mb-2 text-2xl font-bold">Create your account</p>
+                <p className="text-muted-foreground">Complete your registration to get started.</p>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleEmailSignup} className="grid gap-4">
@@ -186,7 +217,7 @@ const Signup: FC = () => {
                   )}
 
                   <Button type="submit" className="mt-2 w-full" disabled={loading}>
-                    {loading ? 'Creating account...' : 'Create an account'}
+                    {loading ? 'Creating account...' : 'Create account'}
                   </Button>
                 </form>
 

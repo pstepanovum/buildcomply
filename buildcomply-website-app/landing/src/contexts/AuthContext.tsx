@@ -1,6 +1,6 @@
-//==============================================================
-// FILE: (landing)/contexts/AuthContext.tsx
-//==============================================================
+// ==============================================================
+// FILE: Updated (landing)/contexts/AuthContext.tsx
+// ==============================================================
 
 'use client'
 
@@ -20,6 +20,9 @@ export interface UserProfile {
   email: string
   subscriptionTier: SubscriptionTier
   createdAt: string
+  isVerified: boolean
+  accessCode?: string
+  verifiedAt?: string
 }
 
 interface AuthContextType {
@@ -48,7 +51,13 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         try {
           const userDoc = await getDoc(doc(db, 'users', user.uid))
           if (userDoc.exists()) {
-            setUserProfile(userDoc.data() as UserProfile)
+            const userData = userDoc.data() as UserProfile
+            setUserProfile(userData)
+            // Don't sign out unverified users - let them stay authenticated
+            // They'll be redirected to verify-access page by the app logic
+          } else {
+            // User authenticated but no profile exists
+            setUserProfile(null)
           }
         } catch (err) {
           console.error('Error fetching user profile:', err)
@@ -68,6 +77,8 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       await signOut(auth)
       setUser(null)
       setUserProfile(null)
+      // Clear auth cookie
+      document.cookie = 'auth-token=; path=/; max-age=0'
     } catch (err) {
       console.error('Error during logout:', err)
     }

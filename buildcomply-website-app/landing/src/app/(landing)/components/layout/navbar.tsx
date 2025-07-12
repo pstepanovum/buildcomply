@@ -62,14 +62,29 @@ const Navbar: FC = () => {
   const router = useRouter()
   const { user, userProfile, loading } = useAuth()
 
+  // Check if user is fully verified (has account AND is verified)
+  const isVerifiedUser = user && userProfile && userProfile.isVerified
+
   const handleLoginClick = (): void => {
-    // If user is already authenticated, redirect to dashboard
-    if (user && userProfile) {
+    // Only redirect to dashboard if user is fully verified
+    if (isVerifiedUser) {
       router.push('/dashboard')
     } else {
       // Otherwise go to login page
       router.push('/login')
     }
+  }
+
+  const getButtonContent = (): React.ReactNode => {
+    if (loading) {
+      return (
+        <div className="flex items-center justify-center">
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"></div>
+        </div>
+      )
+    }
+    if (isVerifiedUser) return 'Dashboard'
+    return 'Login'
   }
 
   return (
@@ -130,9 +145,7 @@ const Navbar: FC = () => {
           <ThemeToggle />
           <div className="max-lg:hidden">
             <Button variant="outline" onClick={handleLoginClick} disabled={loading}>
-              <span className="relative z-10">
-                {loading ? 'Loading...' : user && userProfile ? 'Dashboard' : 'Login'}
-              </span>
+              <span className="relative z-10">{getButtonContent()}</span>
             </Button>
           </div>
 
@@ -226,7 +239,7 @@ const Navbar: FC = () => {
                 setIsMenuOpen(false)
               }}
               disabled={loading}>
-              {loading ? 'Loading...' : user && userProfile ? 'Dashboard' : 'Login'}
+              {getButtonContent()}
             </Button>
           </div>
         </nav>
