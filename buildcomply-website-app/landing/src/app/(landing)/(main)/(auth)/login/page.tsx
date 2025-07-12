@@ -1,6 +1,6 @@
-//===========================================================
-// FILE: (landing)/(main)/(auth)/login/page.tsx
-//===========================================================
+// ==============================================================
+// FILE: Updated (landing)/(main)/(auth)/login/page.tsx
+// ==============================================================
 
 'use client'
 
@@ -13,7 +13,6 @@ import { useRouter, useSearchParams } from 'next/navigation'
 
 import { FirebaseError } from 'firebase/app'
 import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
-import { doc, getDoc } from 'firebase/firestore'
 import { FcGoogle } from 'react-icons/fc'
 
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
@@ -21,7 +20,7 @@ import { Button } from '@/app/(landing)/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/app/(landing)/components/ui/card'
 import { Checkbox } from '@/app/(landing)/components/ui/checkbox'
 import { Input } from '@/app/(landing)/components/ui/input'
-import { auth, db, googleProvider } from '@/lib/firebase'
+import { auth, googleProvider } from '@/lib/firebase'
 
 const LoginForm: FC = (): React.ReactElement => {
   const [formData, setFormData] = useState({
@@ -35,6 +34,50 @@ const LoginForm: FC = (): React.ReactElement => {
   const searchParams = useSearchParams()
   const redirectTo = searchParams.get('redirect') || '/dashboard'
 
+  const validateUserAndRedirect = async (uid: string): Promise<void> => {
+    try {
+      // Call API to validate user securely on server-side
+      const response = await fetch('/api/validate-user', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ uid }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Validation failed')
+      }
+
+      if (!data.exists) {
+        await auth.signOut()
+        setError('Account not found. Please sign up first.')
+        return
+      }
+
+      if (!data.isVerified) {
+        // Set auth cookie for verified session through middleware
+        const maxAge = formData.rememberMe ? 86400 * 30 : 86400
+        document.cookie = `auth-token=${uid}; path=/; max-age=${maxAge}`
+
+        // Redirect to verification page
+        router.push('/verify-access')
+        return
+      }
+
+      // User is verified, set cookie and redirect
+      const maxAge = formData.rememberMe ? 86400 * 30 : 86400
+      document.cookie = `auth-token=${uid}; path=/; max-age=${maxAge}`
+      router.push(redirectTo)
+    } catch (err) {
+      console.error('User validation error:', err)
+      await auth.signOut()
+      setError('Account validation failed. Please try again.')
+    }
+  }
+
   const handleEmailLogin = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault()
     setLoading(true)
@@ -42,25 +85,17 @@ const LoginForm: FC = (): React.ReactElement => {
 
     try {
       const userCredential = await signInWithEmailAndPassword(auth, formData.email, formData.password)
-
-      // Check if user profile exists in Firestore
-      const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid))
-      if (!userDoc.exists()) {
-        // User authenticated but no profile exists - sign them out
-        await auth.signOut()
-        setError('Account not found. Please sign up first.')
-        return
-      }
-
-      // Set auth cookie for middleware
-      const maxAge = formData.rememberMe ? 86400 * 30 : 86400 // 30 days or 1 day
-      document.cookie = `auth-token=${userCredential.user.uid}; path=/; max-age=${maxAge}`
-
-      router.push(redirectTo)
+      await validateUserAndRedirect(userCredential.user.uid)
     } catch (err) {
       const error = err as FirebaseError
-      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+      if (
+        error.code === 'auth/user-not-found' ||
+        error.code === 'auth/wrong-password' ||
+        error.code === 'auth/invalid-credential'
+      ) {
         setError('Invalid email or password')
+      } else if (error.code === 'auth/too-many-requests') {
+        setError('Too many failed attempts. Please try again later.')
       } else {
         setError('An error occurred. Please try again.')
       }
@@ -75,26 +110,15 @@ const LoginForm: FC = (): React.ReactElement => {
 
     try {
       const result = await signInWithPopup(auth, googleProvider)
-
-      // Check if user profile exists in Firestore
-      const userDoc = await getDoc(doc(db, 'users', result.user.uid))
-      if (!userDoc.exists()) {
-        // User authenticated with Google but no profile exists - DELETE the user and sign out
-        await result.user.delete()
-        setError('No account found with this Google account. Please sign up first.')
-        return
-      }
-
-      // Set auth cookie for middleware
-      document.cookie = `auth-token=${result.user.uid}; path=/; max-age=86400`
-
-      router.push(redirectTo)
+      await validateUserAndRedirect(result.user.uid)
     } catch (err) {
       const error = err as FirebaseError
       if (error.code === 'auth/popup-closed-by-user') {
         setError('Sign-in was cancelled')
       } else if (error.code === 'auth/popup-blocked') {
         setError('Pop-up was blocked. Please enable pop-ups and try again.')
+      } else if (error.code === 'auth/account-exists-with-different-credential') {
+        setError('An account already exists with this email using a different sign-in method.')
       } else {
         setError('Google sign-in failed. Please try again.')
       }

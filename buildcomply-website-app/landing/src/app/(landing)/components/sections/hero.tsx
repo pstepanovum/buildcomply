@@ -47,7 +47,9 @@ const Hero: FC = () => {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button>Get started</Button>
+            <Link href="/signup">
+              <Button>Get started</Button>
+            </Link>
             <Link href="/about">
               <Button
                 variant="outline"
@@ -80,12 +82,14 @@ const Hero: FC = () => {
 
       <div className="container mt-12 md:mt-20 lg:mt-24">
         <div className="relative mx-auto aspect-video w-full max-w-6xl">
-          <Image
-            src="/hero.png"
-            alt="BuildComply permit intelligence platform dashboard"
-            fill
-            className="rounded-3xl object-cover shadow-lg"
-          />
+          <Link href="/signup" className="cursor-pointer">
+            <Image
+              src="/hero.png"
+              alt="BuildComply permit intelligence platform dashboard"
+              fill
+              className="rounded-3xl object-cover shadow-lg"
+            />
+          </Link>
         </div>
       </div>
     </section>
