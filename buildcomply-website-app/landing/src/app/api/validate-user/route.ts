@@ -3,10 +3,12 @@
 //=============================================================
 
 import { NextRequest, NextResponse } from 'next/server'
+
 import { doc, getDoc } from 'firebase/firestore'
+
 import { db } from '@/lib/firebase'
 
-export async function POST(request: NextRequest) {
+export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     const { uid } = await request.json()
 
