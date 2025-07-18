@@ -30,6 +30,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
+    // Get base URL with fallback
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://buildcomply-website.vercel.app'
+
+    if (!baseUrl) {
+      console.error('NEXT_PUBLIC_BASE_URL environment variable is not set')
+      return NextResponse.json({ error: 'Server configuration error' }, { status: 500 })
+    }
+
     // Validate plan
     const normalizedPlan = planName.toLowerCase() as keyof typeof PLANS
     if (!PLANS[normalizedPlan]) {
@@ -43,6 +51,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // Determine billing interval
     const interval = billingPeriod === 'yearly' ? 'year' : 'month'
 
+    console.warn('Creating checkout session with URLs:', {
+      success_url: `${baseUrl}/dashboard?success=true`,
+      cancel_url: `${baseUrl}/upgrade?canceled=true`,
+    })
+
     // Create Stripe checkout session with dynamic pricing
     const session = await stripe.checkout.sessions.create({
       customer_email: userEmail,
@@ -53,8 +66,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: `BuildComply ${planName} Plan`,
-              description: `${planName} subscription - ${billingPeriod} billing`,
+              name: `${planName.charAt(0).toUpperCase() + planName.slice(1)} Plan`,
+              description: `${planName.charAt(0).toUpperCase() + planName.slice(1)} subscription - ${billingPeriod} billing`,
             },
             unit_amount: unitAmount,
             recurring: {
@@ -70,8 +83,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         planName: normalizedPlan,
         billingPeriod,
       },
-      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/dashboard?success=true`,
-      cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/upgrade?canceled=true`,
+      success_url: `${baseUrl}/dashboard?success=true`,
+      cancel_url: `${baseUrl}/upgrade?canceled=true`,
       allow_promotion_codes: true,
       billing_address_collection: 'required',
       tax_id_collection: {
