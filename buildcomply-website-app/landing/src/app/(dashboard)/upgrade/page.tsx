@@ -5,7 +5,7 @@
 import React from 'react'
 import type { FC } from 'react'
 
-import { Pricing } from '@/app/(dashboard)/componenets/sections/pricing'
+import { Pricing } from '@/app/(dashboard)/components/sections/pricing'
 import CreamContainer from '@/app/(landing)/components/layout/cream-container'
 
 const Page: FC = () => {

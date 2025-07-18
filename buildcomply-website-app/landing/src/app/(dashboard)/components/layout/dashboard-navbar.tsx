@@ -13,8 +13,8 @@ import { usePathname, useRouter } from 'next/navigation'
 
 import { User, LogOut, FileSearch, Settings, ChevronDown, CreditCard, Clock, Building2 } from 'lucide-react'
 
-import ProfileModal from '@/app/(dashboard)/componenets/sections/profile'
-import SettingsModal from '@/app/(dashboard)/componenets/sections/settings'
+import ProfileModal from '@/app/(dashboard)/components/sections/profile'
+import SettingsModal from '@/app/(dashboard)/components/sections/settings'
 import { ThemeToggle } from '@/app/(landing)/components/theme-toggle'
 import { Button } from '@/app/(landing)/components/ui/button'
 import { useAuth } from '@/contexts/AuthContext'

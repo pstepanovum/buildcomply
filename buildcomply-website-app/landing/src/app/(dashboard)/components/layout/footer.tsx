@@ -13,8 +13,8 @@ import { useRouter } from 'next/navigation'
 
 import { ArrowUpRight } from 'lucide-react'
 
-import ProfileModal from '@/app/(dashboard)/componenets/sections/profile'
-import SettingsModal from '@/app/(dashboard)/componenets/sections/settings'
+import ProfileModal from '@/app/(dashboard)/components/sections/profile'
+import SettingsModal from '@/app/(dashboard)/components/sections/settings'
 
 export const DashboardFooter: FC = () => {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
