@@ -1,3 +1,7 @@
+//=======================================================
+// FILE: (dashboard)/components/sections/pricing.tsx
+//=======================================================
+
 'use client'
 
 import { useState } from 'react'
@@ -5,56 +9,14 @@ import type { FC } from 'react'
 
 import { useRouter } from 'next/navigation'
 
-import { Check, X } from 'lucide-react'
+import { Check, X, Loader2 } from 'lucide-react'
 
 import { Button } from '@/app/(landing)/components/ui/button'
 import { Card, CardContent } from '@/app/(landing)/components/ui/card'
 import { Switch } from '@/app/(landing)/components/ui/switch'
+import { useAuth } from '@/contexts/AuthContext'
+import { PLANS } from '@/lib/config/plans'
 import { cn } from '@/lib/utils'
-
-const plans = [
-  {
-    name: 'Starter',
-    monthlyPrice: '$199',
-    yearlyPrice: '$159',
-    description: 'For small contractors and engineers',
-    features: [
-      'Up to 25 permit reviews per month',
-      'POC permit validation',
-      'Basic compliance reports',
-      'DWG and PDF plan support',
-      'Email support',
-    ],
-  },
-  {
-    name: 'Professional',
-    monthlyPrice: '$399',
-    yearlyPrice: '$319',
-    features: [
-      'All Starter features and...',
-      'Unlimited permit reviews',
-      'Multi-plan type support (POC, electrical, etc.)',
-      'GIS integration and geolocation validation',
-      'Advanced compliance analytics',
-      'WASD and NEC standards library',
-      'Priority support',
-    ],
-  },
-  {
-    name: 'Enterprise',
-    monthlyPrice: 'Custom',
-    yearlyPrice: 'Custom',
-    features: [
-      'All Professional features and...',
-      'Custom jurisdiction integration',
-      'White-label deployment',
-      'API access for integrations',
-      'Historical case learning',
-      'Dedicated solution architect',
-      'SLA guarantees',
-    ],
-  },
-]
 
 interface PricingProps {
   className?: string
@@ -62,16 +24,54 @@ interface PricingProps {
 
 export const Pricing: FC<PricingProps> = ({ className }) => {
   const [isAnnual, setIsAnnual] = useState(true)
+  const [loadingPlan, setLoadingPlan] = useState<string | null>(null)
   const router = useRouter()
+  const { user, userProfile } = useAuth()
 
-  const handleGetStarted = (planName: string): void => {
-    if (planName === 'Enterprise') {
-      // For enterprise, could navigate to contact page or open contact modal
+  const handleGetStarted = async (planId: string): Promise<void> => {
+    if (!user || !userProfile) {
+      router.push('/login')
+      return
+    }
+
+    if (planId === 'enterprise') {
+      // For enterprise, navigate to contact page
       router.push('/contact')
-    } else {
-      // For Starter and Professional plans, this will be integrated with Stripe
-      // For now, navigate to signup or handle stripe checkout
-      router.push('/signup')
+      return
+    }
+
+    setLoadingPlan(planId)
+
+    try {
+      // Create Stripe checkout session
+      const response = await fetch('/api/stripe/create-checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          planName: planId,
+          billingPeriod: isAnnual ? 'yearly' : 'monthly',
+          userId: user.uid,
+          userEmail: userProfile.email,
+        }),
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.error || 'Failed to create checkout session')
+      }
+
+      const { url } = await response.json()
+
+      // Redirect to Stripe checkout
+      window.location.href = url
+    } catch (error) {
+      console.error('Checkout error:', error)
+      // TODO: Replace with proper toast/notification system
+      console.error('Failed to start checkout. Please try again.')
+    } finally {
+      setLoadingPlan(null)
     }
   }
 
@@ -97,9 +97,9 @@ export const Pricing: FC<PricingProps> = ({ className }) => {
         </div>
 
         <div className="mt-8 grid items-start gap-5 text-start md:mt-12 md:grid-cols-3 lg:mt-20">
-          {plans.map((plan) => (
+          {PLANS.map((plan) => (
             <Card
-              key={plan.name}
+              key={plan.id}
               className={`${plan.name === 'Professional' ? 'outline-primary origin-top outline-4' : ''}`}>
               <CardContent className="flex flex-col gap-7 px-6 py-5">
                 <div className="space-y-2">
@@ -114,16 +114,11 @@ export const Pricing: FC<PricingProps> = ({ className }) => {
                         </span>
                       )}
                     </div>
-                    {plan.name !== 'Enterprise' && isAnnual && (
+                    {plan.name !== 'Enterprise' && isAnnual && plan.monthlyPriceCents > 0 && (
                       <div className="text-xs font-medium text-green-600">
                         Save{' '}
-                        {Math.round(
-                          ((parseFloat(plan.monthlyPrice.replace('$', '')) -
-                            parseFloat(plan.yearlyPrice.replace('$', ''))) /
-                            parseFloat(plan.monthlyPrice.replace('$', ''))) *
-                            100,
-                        )}
-                        % annually
+                        {Math.round(((plan.monthlyPriceCents - plan.yearlyPriceCents) / plan.monthlyPriceCents) * 100)}%
+                        annually
                       </div>
                     )}
                   </div>
@@ -150,8 +145,18 @@ export const Pricing: FC<PricingProps> = ({ className }) => {
                 <Button
                   className="w-full"
                   variant={plan.name === 'Professional' ? 'default' : 'outline'}
-                  onClick={(): void => handleGetStarted(plan.name)}>
-                  {plan.name === 'Enterprise' ? 'Contact Sales' : 'Upgrade to ' + plan.name}
+                  onClick={(): void => {
+                    handleGetStarted(plan.id)
+                  }}
+                  disabled={loadingPlan === plan.id}>
+                  {loadingPlan === plan.id ? (
+                    <>
+                      <Loader2 className="mr-2 size-4 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    <>{plan.name === 'Enterprise' ? 'Contact Sales' : 'Upgrade to ' + plan.name}</>
+                  )}
                 </Button>
               </CardContent>
             </Card>
