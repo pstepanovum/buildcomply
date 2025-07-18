@@ -10,15 +10,15 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-06-30.basil',
 })
 
-// Define your plans with pricing (same as your frontend)
+// Define your plans with correct yearly pricing (annual amount, not monthly)
 const PLANS = {
   starter: {
-    monthlyPrice: 19900, // $199.00 in cents
-    yearlyPrice: 15900, // $159.00 in cents
+    monthlyPrice: 19900, // $199.00 per month
+    yearlyPrice: 190800, // $1,908.00 per year ($159/month × 12)
   },
   professional: {
-    monthlyPrice: 39900, // $399.00 in cents
-    yearlyPrice: 31900, // $319.00 in cents
+    monthlyPrice: 39900, // $399.00 per month
+    yearlyPrice: 382800, // $3,828.00 per year ($319/month × 12)
   },
 } as const
 
@@ -51,9 +51,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // Determine billing interval
     const interval = billingPeriod === 'yearly' ? 'year' : 'month'
 
-    console.warn('Creating checkout session with URLs:', {
-      success_url: `${baseUrl}/dashboard?success=true`,
-      cancel_url: `${baseUrl}/upgrade?canceled=true`,
+    console.warn('Creating checkout session:', {
+      plan: normalizedPlan,
+      billingPeriod,
+      unitAmount: `$${unitAmount / 100}`,
+      interval,
     })
 
     // Create Stripe checkout session with dynamic pricing
