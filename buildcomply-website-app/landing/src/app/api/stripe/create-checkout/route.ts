@@ -1,5 +1,5 @@
 //=============================================================
-// FILE: app/api/stripe/create-checkout/route.ts
+// FILE: app/api/stripe/create-checkout/route.ts - FIXED VERSION
 //=============================================================
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -10,17 +10,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-06-30.basil',
 })
 
-// Define your plans with correct yearly pricing (annual amount, not monthly)
-const PLANS = {
-  starter: {
-    monthlyPrice: 19900, // $199.00 per month
-    yearlyPrice: 190800, // $1,908.00 per year ($159/month × 12)
-  },
-  professional: {
-    monthlyPrice: 39900, // $399.00 per month
-    yearlyPrice: 382800, // $3,828.00 per year ($319/month × 12)
-  },
-} as const
+// Import the plans configuration to stay in sync
+import { getStripePriceAmount } from '@/lib/config/plans'
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
@@ -28,6 +19,17 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
     if (!planName || !billingPeriod || !userId || !userEmail) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+    }
+
+    // Handle enterprise plan - redirect to contact instead of checkout
+    if (planName.toLowerCase() === 'enterprise') {
+      return NextResponse.json(
+        {
+          error: 'Enterprise plan requires custom pricing. Please contact sales.',
+          redirectTo: '/contact',
+        },
+        { status: 400 },
+      )
     }
 
     // Get base URL with fallback
@@ -39,14 +41,18 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     // Validate plan
-    const normalizedPlan = planName.toLowerCase() as keyof typeof PLANS
-    if (!PLANS[normalizedPlan]) {
-      return NextResponse.json({ error: 'Invalid plan selected' }, { status: 400 })
+    const normalizedPlan = planName.toLowerCase()
+    if (!['starter', 'professional'].includes(normalizedPlan)) {
+      return NextResponse.json(
+        {
+          error: `Invalid plan selected: ${planName}. Available plans: starter, professional`,
+        },
+        { status: 400 },
+      )
     }
 
-    // Get price based on billing period
-    const priceKey = billingPeriod === 'yearly' ? 'yearlyPrice' : 'monthlyPrice'
-    const unitAmount = PLANS[normalizedPlan][priceKey]
+    // Get correct price amount using the plans configuration
+    const unitAmount = getStripePriceAmount(normalizedPlan as 'starter' | 'professional', billingPeriod)
 
     // Determine billing interval
     const interval = billingPeriod === 'yearly' ? 'year' : 'month'
@@ -56,6 +62,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       billingPeriod,
       unitAmount: `$${unitAmount / 100}`,
       interval,
+      userId,
+      userEmail,
     })
 
     // Create Stripe checkout session with dynamic pricing
@@ -82,10 +90,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       ],
       metadata: {
         userId,
-        planName: normalizedPlan,
+        planName: normalizedPlan, // This will be 'starter' or 'professional'
         billingPeriod,
       },
-      success_url: `${baseUrl}/dashboard?success=true`,
+      success_url: `${baseUrl}/dashboard?success=true&plan=${normalizedPlan}`,
       cancel_url: `${baseUrl}/upgrade?canceled=true`,
       allow_promotion_codes: true,
       billing_address_collection: 'required',
@@ -94,12 +102,23 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       },
     })
 
+    console.warn('✅ Checkout session created successfully:', {
+      sessionId: session.id,
+      metadata: session.metadata,
+    })
+
     return NextResponse.json({
       sessionId: session.id,
       url: session.url,
     })
   } catch (error) {
-    console.error('Stripe checkout error:', error)
-    return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 })
+    console.error('❌ Stripe checkout error:', error)
+    return NextResponse.json(
+      {
+        error: 'Failed to create checkout session',
+        details: error instanceof Error ? error.message : 'Unknown error',
+      },
+      { status: 500 },
+    )
   }
 }
