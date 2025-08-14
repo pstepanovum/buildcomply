@@ -19,8 +19,8 @@ interface DashboardHeaderProps {
 }
 
 const DashboardHeader: FC<DashboardHeaderProps> = ({
-  title = 'Permit Intelligence Dashboard',
-  description = 'Upload your plans and get instant validation with rejection risk assessment',
+  title = 'Water & Sewage Permit Intelligence',
+  description = 'Upload your water and sewage plans and get instant WASD compliance validation',
   subscriptionTier = 'FREE',
   location = 'Miami-Dade County',
   className,

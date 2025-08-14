@@ -62,8 +62,8 @@ export const DashboardFooter: FC = () => {
               <Image src="/icon.svg" alt="BuildComply" width={32} height={32} className="dark:invert" />
             </Link>
             <p className="text-muted-foreground max-w-md text-sm leading-relaxed">
-              AI-powered electrical permit verification platform. Ensuring NEC compliance with advanced analysis and
-              detailed reporting.
+              AI-powered water and sewage permit verification platform. Ensuring WASD compliance with advanced analysis
+              and detailed reporting for Miami-Dade County.
             </p>
           </div>
 

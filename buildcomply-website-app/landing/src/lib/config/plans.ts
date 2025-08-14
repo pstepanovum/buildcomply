@@ -6,11 +6,11 @@ export const PLANS = [
   {
     id: 'starter',
     name: 'Starter',
-    monthlyPrice: '$199',
-    yearlyPrice: '$159', // This should show the monthly equivalent when paid yearly
-    monthlyPriceCents: 19900, // $199 per month
-    yearlyPriceCents: 15900, // $159 per month when billed annually (total: $1,908/year)
-    yearlyTotalCents: 190800, // Total annual price: $1,908
+    monthlyPrice: '$10',
+    yearlyPrice: '$8', // This should show the monthly equivalent when paid yearly
+    monthlyPriceCents: 1000, // $10 per month
+    yearlyPriceCents: 800, // $8 per month when billed annually (total: $96/year)
+    yearlyTotalCents: 9600, // Total annual price: $96
     description: 'For small contractors and engineers',
     features: [
       'Up to 25 permit reviews per month',
@@ -23,11 +23,11 @@ export const PLANS = [
   {
     id: 'professional',
     name: 'Professional',
-    monthlyPrice: '$399',
-    yearlyPrice: '$319', // Monthly equivalent when paid yearly
-    monthlyPriceCents: 39900, // $399 per month
-    yearlyPriceCents: 31900, // $319 per month when billed annually (total: $3,828/year)
-    yearlyTotalCents: 382800, // Total annual price: $3,828
+    monthlyPrice: '$20',
+    yearlyPrice: '$16', // Monthly equivalent when paid yearly
+    monthlyPriceCents: 2000, // $20 per month
+    yearlyPriceCents: 1600, // $16 per month when billed annually (total: $192/year)
+    yearlyTotalCents: 19200, // Total annual price: $192
     features: [
       'All Starter features and...',
       'Unlimited permit reviews',
