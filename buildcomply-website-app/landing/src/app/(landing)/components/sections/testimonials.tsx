@@ -59,8 +59,8 @@ const items = [
   },
   {
     quote: 'Technology integration is key to making BuildComply seamlessly fit into existing workflows and processes.',
-    author: 'Sam Mitchel',
-    role: 'Business Technology',
+    author: 'Sam Shah',
+    role: 'product development',
     company: 'BuildComply',
     image: '/testimonials/sam-mitchel.webp',
   },
